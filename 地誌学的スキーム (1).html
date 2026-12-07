@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地誌学的スキーム</title>
+<style>
+:root{color-scheme:light;--ink:#182f38;--muted:#506570;--line:#c7d4d6;--accent:#00645e;--wash:#f1f5f4;font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;color:var(--ink);background:var(--wash)}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:1px solid #b0c3c4;border-radius:5px;background:white;padding:.44em .78em}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #d29231;outline-offset:2px}button:disabled{opacity:.5;cursor:default}a{color:#005e70}select{max-width:100%;padding:.36em .4em;background:white;border:1px solid var(--line);border-radius:4px}[hidden]{display:none!important}
+header{background:#fff;border-top:4px solid var(--accent);border-bottom:1px solid var(--line)}.wrap,main,footer{width:min(1880px,100%);margin:auto;padding:0 clamp(12px,2vw,36px)}.head,.tools,.nav,.buttons,.cap,.foot,.detailbar,.dialogfoot{display:flex;align-items:center;gap:8px}.head,.tools,.detailbar,.foot{justify-content:space-between}.head{padding:16px 0 12px;flex-wrap:wrap;gap:10px}h1{margin:0;font-size:clamp(23px,2.3vw,34px);line-height:1.25;letter-spacing:.045em}.instructions{margin:5px 0 0;color:var(--muted);font-size:13px}.buttons,.nav{flex-wrap:wrap}.buttons button,.tools{font-size:13px}.primary{background:var(--accent);border-color:var(--accent);color:white}.tools{flex-wrap:wrap;padding:8px 0 10px;border-top:1px solid #e2e9e8}.nav label{font-weight:650}.zoomset{display:inline-flex}.zoomset button{min-width:34px;padding:.28em .5em;font-size:17px;line-height:1.25}.zoomset button+button{margin-left:3px}.readout{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+main{margin-top:10px}.scrollgrid{overflow:auto;padding:3px 1px 6px}.atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:880px;gap:clamp(6px,.7vw,12px)}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}.card.master{border-color:var(--accent)}.cap{padding:4px 7px;height:38px;border-bottom:1px solid var(--line);min-width:0}.master .cap{background:#e3efec}.cap strong,.cap select{min-width:0;flex:1;font-size:clamp(12px,1.05vw,16px);font-weight:650}.cap select{border-color:transparent;padding:.2em .1em}.cap select:hover{border-color:var(--line)}.tag{font-size:10px;color:var(--accent);border:1px solid #a5c6bf;border-radius:4px;padding:1px 4px;white-space:nowrap}.expand{margin-left:auto;font-size:11px;white-space:nowrap;padding:3px 6px}.map{width:100%;height:auto;display:block;aspect-ratio:512/340;background:#e7edea}.master .map,#bigMap{cursor:grab;touch-action:none;user-select:none}.master .map:active,#bigMap:active{cursor:grabbing}.card:not(.master) .map{cursor:zoom-in}.foot{min-height:28px;padding:2px 7px;gap:5px;font-size:11px}.foot .meta{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}.foot a,.foot button{white-space:nowrap}.foot button{font-size:11px;padding:2px 4px}.foot .meta{margin-right:auto}.mobileHelp{display:none;font-size:12px;color:var(--muted)}
+footer{padding-top:8px;padding-bottom:26px;color:var(--muted);font-size:12px;line-height:1.7}footer p{margin:4px 0}footer summary{color:var(--accent);width:fit-content}.sources{padding:4px 0 8px}.sources ul{margin:4px 0}
+dialog{padding:0;border:1px solid #99b2b2;border-radius:8px;color:var(--ink);background:white;max-height:91dvh;max-width:96vw;width:960px;box-shadow:0 16px 72px #132b3655}dialog::backdrop{background:#122d37aa}.narrow{width:490px}.detailbar{position:sticky;top:0;background:white;z-index:1;border-bottom:1px solid var(--line);padding:10px 14px;flex-wrap:wrap}.detailbar h2{margin:0;font-size:19px}.inner{padding:12px 16px}.bigwrap{max-width:min(100%,95vh);margin:auto}.dialogfoot{justify-content:space-between;flex-wrap:wrap;margin-top:8px;font-size:13px}.small{font-size:12px;color:var(--muted);line-height:1.7}.settings{display:grid;gap:10px;margin:10px 0}.settings label{display:flex;align-items:center;gap:8px}.infoGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}.infoGrid h3{font-size:17px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:5px}.infoGrid h4{font-size:14px;margin:12px 0 4px}.infoGrid p,.infoGrid li,.kv{font-size:14px;line-height:1.8}.infoGrid p{white-space:pre-line}.softList,.timeline{padding-left:1.4em;margin:4px 0}.kv{margin:0}.kv div{display:flex;gap:10px}.kv dt{min-width:4em;color:var(--muted)}.kv dd{margin:0}.timeline time{font-weight:650;margin-right:10px}.detailSubtle{font-size:12px;color:var(--muted)}.sourceLink{margin-right:12px}
+@media(max-width:910px){.mobileHelp{display:block;margin:0 0 4px}.infoGrid{grid-template-columns:1fr}.wrap,main,footer{padding-left:10px;padding-right:10px}.atlas{min-width:960px}.head{padding-top:10px}.tools{gap:5px}.map{touch-action:pan-x pan-y}.buttons button{font-size:12px}}
+
+.placeSearch{display:flex;align-items:center;gap:10px;position:relative;z-index:5;padding:0 0 12px;font-size:14px;flex-wrap:wrap}.placeSearch>label{font-weight:650}.searchInput{display:flex;gap:6px;flex:0 1 520px;min-width:0}.searchInput input{width:100%;min-width:0;font:inherit;font-size:16px;border:1px solid #a5bcbc;border-radius:5px;padding:8px 10px;color:var(--ink);background:white}.searchInput button{white-space:nowrap}#selectedPlace{font-size:13px;color:var(--muted);overflow-wrap:anywhere}#searchResults{position:absolute;left:0;top:100%;width:min(720px,100%);background:white;border:1px solid var(--line);border-radius:6px;padding:10px;box-shadow:0 8px 30px #173b3329}.resultHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.resultHead button{white-space:nowrap}#resultList{padding:0;margin:7px 0;list-style:none;max-height:38vh;overflow:auto}#resultList button{display:block;width:100%;text-align:left;line-height:1.6;border:0;border-top:1px solid #edf1ef;border-radius:0;padding:9px 7px;font-size:15px}#resultList button:hover,#resultList button:focus{background:#e7f2ee}#searchResults small{color:var(--muted)}input:focus-visible{outline:3px solid #d29231;outline-offset:2px}.master .cap{gap:3px;padding:3px 4px}.mapTabs{display:flex;gap:3px;min-width:0;flex:1}.mapTabs button{padding:5px 6px;white-space:nowrap;font-size:clamp(10px,.9vw,14px);border:1px solid transparent;background:transparent;line-height:1.5}.mapTabs [aria-selected="true"]{background:white;border-color:#93b3a9;color:#005b50;font-weight:650}.googleHost{position:relative;aspect-ratio:512/340;width:100%;background:#f2f6f4}.googleHost iframe{width:100%;height:100%;position:absolute;inset:0;border:0}.googleNotice{position:absolute;inset:0;background:#f2f6f4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px;text-align:center;font-size:13px;overflow:auto}.googleNotice p{margin:0;line-height:1.6}.googleNotice button{font-size:13px}.keyForm{display:grid;gap:12px}.keyForm input{width:100%;font-size:16px;padding:9px;border:1px solid var(--line);border-radius:5px}.keyForm p{margin:0}.keyHelp{font-size:14px;line-height:1.8}.keyHelp ol{padding-left:22px}.keyHelp code{overflow-wrap:anywhere;font-size:12px}.keyForm .actions{display:flex;gap:8px;flex-wrap:wrap}.keyForm .actions button{font-size:14px}#googleKeyStatus{font-size:13px;color:#8f301c}
+@media(max-width:910px){.placeSearch{gap:6px}.searchInput{flex:1 1 100%}.mapTabs button{font-size:10px;padding:5px 3px}.master .expand{font-size:10px;padding:3px}.placeSearch>label{font-size:14px}#selectedPlace{max-width:100%}}
+
+.comparisonChoice{display:inline-flex;align-items:center;gap:4px;font-size:13px;cursor:pointer;white-space:nowrap;padding:6px 0;margin-right:3px}.comparisonChoice input{width:17px;height:17px;margin:0;accent-color:var(--accent)}.comparisonChoice:has(input:disabled){opacity:.5;cursor:default}.card.comparisonSelected{outline:2px solid var(--accent);outline-offset:-2px}.card.comparisonSelected .comparisonChoice{color:var(--accent);font-weight:700}#compareSelected:not(:disabled){background:var(--accent);color:white;border-color:var(--accent)}#comparison{width:1600px;max-width:98vw;max-height:94dvh}#comparison .detailbar{gap:12px}.comparisonTools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.comparisonTools button{font-size:14px;min-height:35px}.comparisonBody{padding:10px 14px 16px}.comparisonIntro{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.6}.comparisonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.comparisonPane{border:1px solid var(--line);border-radius:5px;min-width:0;overflow:hidden;background:white}.comparisonPane h3{font-size:18px;margin:0;padding:9px 12px;background:#e8f1ed;overflow-wrap:anywhere;min-height:44px}.comparisonMap{aspect-ratio:512/340;width:100%;background:#e4eae8}.comparisonMap canvas{display:block;aspect-ratio:512/340;width:100%;height:auto;touch-action:none;cursor:grab}.comparisonMap canvas:active{cursor:grabbing}.comparisonCaption{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;font-size:13px;min-height:44px}.comparisonState{flex:1;min-width:0;overflow-wrap:anywhere}.comparisonCaption button,.comparisonCaption a{white-space:nowrap}.comparisonDescription{padding:0 10px 10px;margin:0;font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}#comparisonReadout{display:block;font-size:12px;color:var(--muted);margin-top:8px}body.comparing{overflow:hidden}
+@media(max-width:600px){#comparison{max-width:99vw}.comparisonBody{padding:8px 6px}.comparisonGrid{gap:5px}.comparisonPane h3{font-size:14px;padding:7px;min-height:52px}.comparisonCaption{padding:6px;font-size:11px;gap:4px}.comparisonDescription{font-size:10px;padding:0 6px 7px}.comparisonTools button{font-size:12px}.comparisonIntro{font-size:12px}.comparisonChoice{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="head"><div><h1>地誌学的スキーム</h1><p class="instructions">左上の地図をドラッグすると、12画面が同じ範囲に移動します。各枠の地図名から表示を切り替えられます。</p></div>
+<div class="buttons"><button id="compareSelected" disabled>2枚を比較（0/2）</button><button id="openInfo">宿場解説・絵図</button><button id="reload">再読み込み</button><button class="primary" id="saveSheet">一覧PNGを保存</button></div></div>
+<form id="searchForm" role="search" class="placeSearch" autocomplete="off">
+<label for="searchQuery">場所を検索</label><div class="searchInput"><input id="searchQuery" type="search" placeholder="地名・住所・施設名" maxlength="120" enterkeyhint="search" aria-controls="resultList" aria-expanded="false"><button class="primary" id="searchButton" type="submit">検索</button></div>
+<span id="selectedPlace">三島宿</span><div id="searchResults" hidden><div class="resultHead"><span id="searchStatus" role="status"></span><button id="closeSearch" type="button" aria-label="検索候補を閉じる">閉じる</button></div><ul id="resultList" aria-label="検索候補"></ul><small>検索データ　国土地理院</small></div></form>
+<div class="tools"><div class="nav"><label for="place">宿場へ移動</label><select id="place"></select><button id="home">選択地点に戻る</button><span class="zoomset"><button id="minus" aria-label="全画面を縮小">−</button><button id="plus" aria-label="全画面を拡大">＋</button></span></div><output class="readout" id="readout"></output></div></div></header>
+<main><p class="mobileHelp">一覧は横にスクロールできます。</p><div class="scrollgrid"><div id="atlas" class="atlas" aria-label="同一範囲の地図12画面"></div></div></main>
+<footer><p>赤丸は選択地点です。縮尺バーは画面中心での目安です。各枠の「拡大」で地図を大きく表示できます。「比較」を2つ選び、上部の「2枚を比較」を押すと横並びで表示します。</p>
+<details><summary>地図の出典と使い方</summary><div class="sources"><p>地図はインターネット経由で取得します。地理院の標準地図上ではホイール、ダブルクリック、ピンチで拡大縮小できます。キーボードでは標準地図にフォーカスして矢印キーと＋・−キーを使います。</p>
+<ul><li><a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院・地理院タイル一覧</a>。主題図の背景は地理院の淡色地図です。地形分類（自然地形）はGeoJSONを簡易配色しています。空中写真の撮影時期は場所により異なります。</li>
+<li><a href="https://gbank.gsj.jp/seamless/">産総研地質調査総合センター・20万分の1日本シームレス地質図V2</a>。植生図は環境省の第6～7回自然環境保全基礎調査を基にした<a href="https://map.ecoris.info/vege67.html">エコリス地図タイル</a>を使用しています。</li>
+<li><a href="https://ktgis.net/kjmapw/tilemapservice.html">今昔マップ on the web</a>の関東編・浜松・豊橋編を表示します。「設定」で地域と年代を選べます。旧版地形図には図幅ごとの刊行年の違いや位置ずれがあります。</li>
+<li><a href="https://maps.gsi.go.jp/help/intro/looklist/8-other.html">総務省統計局・令和2年国勢調査の人口集中地区（DID）</a>を表示します。</li>
+<li><a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html">ハザードマップポータルサイト（国土交通省・国土地理院）</a>。「設定」で洪水・津波・高潮・土砂災害を選べます。未着色にはデータ未整備の地域も含まれます。</li>
+<li>場所の検索には国土地理院の地名検索を使用します。検索候補を選ぶと全画面が同じ場所へ移動します。Google Mapsは左上のタブから設定できます。一覧PNGのGoogle Maps枠は画像保存の対象外です。</li><li>宿場位置は<a href="https://codh.rois.ac.jp/historical-gis/edo-post/">CODH「江戸宿場データセット」（CC BY 4.0）</a>に基づきます。PNGには地図の出典と宿場位置の出典を記載します。</li></ul></div></details></footer>
+<dialog id="comparison" aria-labelledby="comparisonTitle"><div class="detailbar"><h2 id="comparisonTitle">2つの地図を比較</h2><div class="comparisonTools"><button id="compareMinus" aria-label="比較地図を縮小">−</button><button id="comparePlus" aria-label="比較地図を拡大">＋</button><button id="compareHome">選択地点に戻る</button><button data-close>閉じる</button></div></div><div class="comparisonBody"><p class="comparisonIntro">左右どちらの地図を動かしても、同じ位置・縮尺に連動します。</p><div id="comparisonGrid" class="comparisonGrid"></div><output id="comparisonReadout"></output></div></dialog>
+<dialog id="detail"><div class="detailbar"><h2 id="detailTitle"></h2><div><button id="saveOne">この地図をPNG保存</button> <button data-close>閉じる</button></div></div><div class="inner"><div class="bigwrap"><canvas class="map" id="bigMap" width="1024" height="680" tabindex="0" aria-label="拡大地図。ドラッグで全画面を移動"></canvas></div><div class="dialogfoot"><span id="detailStatus"></span><span><button id="detailSettings">設定</button> <a id="provider" target="_blank" rel="noopener">提供元の地図で見る</a></span></div><p id="layerInfo" class="small"></p></div></dialog>
+<dialog id="settings" class="narrow"><div class="detailbar"><h2 id="settingsTitle">画面の設定</h2><button data-close>閉じる</button></div><div class="inner"><div id="options" class="settings"></div><p class="small" id="settingsNote"></p></div></dialog>
+<dialog id="info"><div class="detailbar"><h2 id="infoTitle"></h2><button data-close>閉じる</button></div><div class="inner"><div id="infoLinks"></div><div class="infoGrid"><section><h3>宿場解説</h3><div id="panelAText"></div></section><section><h3>基本情報・年表</h3><div id="panelBInfo"></div></section></div></div></dialog>
+<dialog id="googleSettings" class="narrow"><div class="detailbar"><h2>Google Mapsの設定</h2><button data-close>閉じる</button></div><div class="inner"><p id="localGoogleNote" class="small" hidden>利用サイトの制限を設定したAPIキーは、<a href="https://chishigaku-scheme-yamamoto.well-lynx-8133.chatgpt.site" target="_blank" rel="noopener">Web版</a>で利用してください。HTMLを直接開くと、Google側で読み込みが制限される場合があります。</p><form id="googleKeyForm" class="keyForm"><label for="googleKey">Google Maps JavaScript APIキー</label><input id="googleKey" type="password" autocomplete="off" spellcheck="false" placeholder="Google Cloudで発行したキー" required><p class="small">このブラウザのタブを開いている間、キーを保持します。</p><div class="actions"><button class="primary" type="submit">設定して表示</button><button id="clearGoogleKey" type="button">キーを削除</button></div><p id="googleKeyStatus" role="status"></p></form><details class="keyHelp"><summary>初回の準備</summary><ol><li>Google Cloudで課金設定を行い、Maps JavaScript APIを有効にしてAPIキーを作成します。</li><li>キーの利用サイトを以下に制限します。<br><code id="googleAllowedSite"></code></li><li>上の入力欄へキーを貼り付けて「設定して表示」を押します。</li></ol><p>Google側の利用量に応じた料金が発生する場合があります。<a href="https://developers.google.com/maps/documentation/javascript/get-api-key?hl=ja" target="_blank" rel="noopener">Googleの設定ガイド</a></p></details></div></dialog>
+<script>
+'use strict';
+const PLACES=[{"number":11,"name":"三島宿","city":"三島市","lat":35.119439,"lon":138.914509,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S000325/"},{"number":12,"name":"沼津宿","city":"沼津市","lat":35.096366,"lon":138.85695,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S000326/"},{"number":13,"name":"原宿","city":"沼津市","lat":35.125484,"lon":138.797551,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001089/"},{"number":14,"name":"吉原宿","city":"富士市","lat":35.162094,"lon":138.688435,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001092/"},{"number":15,"name":"蒲原宿","city":"静岡市清水区","lat":35.120055,"lon":138.60552,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/R001/"},{"number":16,"name":"由比宿","city":"静岡市清水区","lat":35.1076,"lon":138.56732,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001095/"},{"number":17,"name":"興津宿","city":"静岡市清水区","lat":35.04889,"lon":138.51774,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001097/"},{"number":18,"name":"江尻宿","city":"静岡市清水区","lat":35.018711,"lon":138.485264,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001096/"},{"number":19,"name":"府中宿","city":"静岡市葵区","lat":34.974651,"lon":138.387591,"zoom":15,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S000327/"},{"number":20,"name":"丸子宿","city":"静岡市駿河区","lat":34.949634,"lon":138.340807,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001100/"},{"number":21,"name":"岡部宿","city":"藤枝市","lat":34.918878,"lon":138.282505,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001101/"},{"number":22,"name":"藤枝宿","city":"藤枝市","lat":34.869898,"lon":138.25257,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S000328/"},{"number":23,"name":"島田宿","city":"島田市","lat":34.832814,"lon":138.176842,"zoom":15,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001102/"},{"number":24,"name":"金谷宿","city":"島田市","lat":34.82286,"lon":138.128777,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001103/"},{"number":25,"name":"日坂宿","city":"掛川市","lat":34.803727,"lon":138.07515,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001106/"},{"number":26,"name":"掛川宿","city":"掛川市","lat":34.773018,"lon":138.016014,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001105/"},{"number":27,"name":"袋井宿","city":"袋井市","lat":34.747293,"lon":137.922316,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001107/"},{"number":28,"name":"見付宿","city":"磐田市","lat":34.726987,"lon":137.857407,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001109/"},{"number":29,"name":"浜松宿","city":"浜松市中央区","lat":34.705368,"lon":137.728217,"zoom":15,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S000331/"},{"number":30,"name":"舞坂宿","city":"浜松市中央区","lat":34.685634,"lon":137.613374,"zoom":17,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001114/"},{"number":31,"name":"新居宿","city":"湖西市","lat":34.695142,"lon":137.559267,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001115/"},{"number":32,"name":"白須賀宿","city":"湖西市","lat":34.688564,"lon":137.501111,"zoom":16,"source":"https://geoshape.ex.nii.ac.jp/edo/post/S001113/"}];
+const PLACE_INFO={"11": {"subtitle": "湧水の町が支えた箱根越えと伊豆への分岐", "summary": ["溶岩の末端に生まれた水の町\n三島宿は箱根の西麓にあり、富士山からの地下水が湧き出す場所に発達した。三島溶岩の末端では地下を通ってきた水が地表に現れ、小浜ヶ池、菰池、白滝公園などを水源として源兵衛川や桜川が流れる。これらの川は市街地を通り、南の中郷地区の水田を潤してきた。山側で蓄えられた水が、町の生活と農村の生産を結び付けているのである。湧水の温度は年間を通じて約15度とされ、夏と冬の水量には違いがあった。人の飲食や洗い物に加え、多くの人馬が集まる宿を支えるうえでも、水を得られることは基礎的な条件だったと考えられる。水路のある街区と街道沿いの集住が近接する点に、三島の生活空間の特徴がある。", "宿駅制度より古い中心地\n三島には近世以前から伊豆国府が置かれ、三嶋大社の門前として人々を引き寄せる歴史があった。東西の東海道に加え、北へ甲州方面、南へ下田方面の道が伸びることも、地域の中心性を支えた。徳川政権の宿駅制度は、この既存の町と交通関係の上に、公用の人馬や荷物を継ぎ送る役割を重ねたのである。近世に本陣を務めた世古家には、戦国期の北条氏の朱印状も伝わる。宿駅の仕事を担った家と地域の支配との関係には、江戸時代より前へさかのぼる部分があった。「道が先か、宿が先か」という問いに対しては、古い交通路、政治・信仰の中心、そこに暮らす人々が先行し、近世の指定がそれらの機能を組み替えた例と位置付けられる。", "箱根の高さが輸送の負担になる\n三島から東へ向かえば、旅の条件は急に変わる。三島市の説明では、標高約25メートルの宿から標高846メートルの箱根峠へ上る。距離に加えて登りの仕事が人と馬にかかり、雨で路面がぬかるめば、さらに進みにくくなった。箱根旧街道は初め竹を敷くなどして補修され、1680年には石敷きの道へ改良された。石畳の幅は2間、約3.6メートルで、発掘調査では大小の安山岩を組み合わせた施工が確認されている。山を越える交通を維持するには、宿の人馬だけでなく、路面をつくり直す技術と労働も必要だった。三島は峠へ向かう前に休み、荷物や人馬を整える町であり、東から来る人には長い下りを終えて平地へ出る町でもあった。", "本陣と町の仕事を分けて見る\n宿泊と町の運営を具体的に伝えるのが、樋口家と世古家の二つの本陣である。樋口家には本陣の御用、宿役人の仕事、家の暮らし、明治以降の活動などに関する約1600点の文書が残った。世古家の史料にも、宿の運営と助郷をめぐる記録が含まれる。本陣は貴人の休泊場所であると同時に、その役目を担う家の生活と地域の行政が交わる場だった。大きな一行を迎えるための施設だけを用意しても、人馬や宿泊の調整が整わなければ移動は続けられない。本陣を務める有力者と宿役人の仕事が重なることによって、家ごとの経営と宿全体の運営がつながっていた。現存する文書群は、旅人の目には見えにくい連絡、会計、出役の仕組みを伝えている。", "街道の外まで広がる宿場の範囲\n箱根を控える宿の役目は、収入をもたらす一方で重い負担でもあった。三島市郷土資料館が紹介する助郷関係史料は、三島宿の人馬継立を200人・100疋という体制として示している。大規模な通行などに必要な輸送力は、宿の常備人馬に加え、助郷の村々の出役によって確保された。史料集には1693年の伝馬人足役や往還の費用に関する目録、1723年の三か月分の人馬を書き上げた帳簿も収められている。輸送には、実際に人や馬を出す仕事と、その人数や費用を記録し配分する仕事があった。本陣や旅籠が並ぶ町並みは目に見える中心だが、その運営を支える人手、馬、負担金の範囲は周囲の村へ広がっていた。三島宿の機能は、町と農村を結ぶ仕組みの上に成り立っていた。", "豊かな水も変化する\n近代以降の三島では、水を背景に発達した町の成長が、地下水の環境にも影響を及ぼした。市の説明によると、昭和30年代まで豊富だった湧水は、地下水の汲み上げ、舗装、宅地開発などの影響を受け、1962年頃から減少した。地表で見える川の流れは、湧出口だけで完結せず、広い範囲の地下水の動きと土地利用によって支えられている。山麓の水を町と農地へ分ける関係は続いていても、その水量や利用条件は一定ではなかった。これは、自然条件に恵まれた町が、発展の過程で同じ自然条件を変えてきた歴史である。三島を湧水の町として捉える際には、箱根越えの宿を支えた水の働きと、その後の都市化が水へ及ぼした変化が、一続きの問題になる。", "地形図では三つの方向を読む\n地形図では、まず三嶋大社、本町周辺の旧街道、湧水源と水路の位置を押さえたい。次に東の箱根山地へ向かって等高線がどう密になるかを見て、南の田方平野へ開く方向と比べる。北・南へ分かれる道を加えると、東海道の途中にある宿であると同時に、異なる地域をつなぐ分岐点だったことが理解しやすくなる。今回の拡大図は町の配置を読むのに向くが、箱根越えの労力を説明する際には広域図や断面図も必要である。講演では「なぜ山の上ではなく、この水の湧く山麓に大きな町が続いたのか」と問える。地形、水、古い中心施設、近世の輸送負担を順に重ねれば、三島宿を一つの要因だけで説明しない立体的な話になる。"], "stats": ["継立体制：人足 200人・馬 100疋"], "sights": ["三嶋大社", "源兵衛川・白滝公園", "箱根旧街道（石畳方面）"], "timeline": [{"year": "古代～中世", "event": "伊豆国府・三嶋大社門前として発展"}, {"year": "1601", "event": "近世東海道の宿駅として整備"}, {"year": "1680", "event": "箱根旧街道が石敷きで改良"}, {"year": "昭和後期以降", "event": "都市化とともに湧水環境が変化"}]}, "12": {"subtitle": "川の屈曲部で交わる宿場・城下町・河岸", "summary": ["山から海へ向かう川の出口\n沼津宿は、狩野川が伊豆の山地から北へ流れ、向きを変えて駿河湾へ注ぐ下流部に位置する。天城山地を水源とする本流に、箱根側からの大場川、富士山側の地下水を集める柿田川、黄瀬川などが合流し、異なる山地と平野の水が集まる。市街地を抱くように曲がる川と、その北側を通る東海道が、町の基本的な骨格となった。ここでは東西の陸上交通に加え、川沿いの移動と河口の利用も町の成立に関わる。南東側には山地が近づき、北側には平地が続くため、町を広げる方向は均等ではない。山地の間を流れてきた川が海へ出る低地に、宿場、城、河岸という異なる施設が集まり、それぞれの出入口と動線を持つ都市が形づくられたのである。", "城がない時代にも続いた町\n沼津の前史には、戦国期の三枚橋城がある。市の説明では1579年に武田勝頼が築いたとされ、武田氏の滅亡後には領主が交代し、1614年に廃城となった。その後、1777年に水野忠友が沼津城を築くまで、160年以上にわたり城は存在しなかった。これは「城下町だから宿場ができた」という単純な説明を問い直す材料になる。徳川政権のもとで近世の宿駅として位置付けられた町は、城の有無が変わっても街道上の機能を担ったのである。戦国の城、近世の宿、再び成立する城下町を区別すると、同じ沼津でも政治的な位置付けは固定していなかったと分かる。川と平地は続いていても、城を置く判断は領主支配の変化によっていた。", "本町に集まる継立と休泊\n宿場の中心は、現在の駅前より南の本町周辺にあった。沼津市の文化財まちあるきマップでは、通横町から下本町にかけて、本陣や問屋場が集中していたことが示されている。高田・間宮・清水の本陣があり、大名などの休泊を引き受けた。とりわけ高田家は松屋の屋号を持ち、元禄年間頃から幕末まで本陣職を務めたという。宿泊を担う本陣や旅籠に対し、問屋場は公用の人馬や荷物を次の宿へ送り出すための拠点であった。泊まる仕事と運ぶ仕事が同じ街道沿いに配置されることで、旅の途中の休止と再出発が結び付いた。宿の主要施設がまとまった本町は、周辺の住民にとっても商業や接遇の仕事が集まる場所となり、沼津の中心を長く担った。", "河岸と宿場は別の中心をつくる\n狩野川沿いの魚町や仲町は、水運や漁業の拠点として発達した。街道に面する本町と川へ開く河岸は、近接しながら異なる人の流れを受け持っていた。1777年に沼津城が築かれた際にも、すでに宿場の町人地があり、その西北側に城が置かれた。城を中心にすべての市街地が新たに建設されたのではなく、既存の商業と交通の集積に城下町の機能が加わったのである。本町の中心性は近代にも続き、1885年の宅地最高地価は大字の沼津本町で記録され、1923年の宅地価格の最高地点も通横町にあった。鉄道が開通しても町の重心が直ちに全面移動したわけではなく、古くから人と物が集まった街区は、明治・大正期にも商業上の位置を保っていた。", "水辺の便利さと水害\n川の近くは交通や生活に便利である一方、流域で降った雨の影響を受ける。1958年の狩野川台風では沼津市街も浸水し、市の歴史解説には平町から大手町方面を望む被災写真が掲載されている。市内では床上浸水270戸、床下浸水811戸が記録された。伊豆の山地で降る雨が下流都市の問題となる点で、町の環境は広い流域と結ばれていた。その後の治水に大きな役割を果たした狩野川放水路は、伊豆側の墹之上付近から水を分け、駿河湾の口野へ流す施設である。川の水を市街地へ到達する前に海へ逃がす仕組みが加わることで、下流の条件は変わった。水運や漁業を支える川と洪水を抑える河川施設の双方が、現在の沼津の水辺を構成している。", "鉄道の町へ移り変わる\n近代には城の建物が解体され、1889年の東海道線開通に伴って城内を南北に通る道路も設けられた。その後の大火などで堀が埋められ、城の姿は大きく失われた。鉄道が開通した当初、幹線は箱根山地を北へ迂回して御殿場を経由し、沼津はその西側の重要な駅となった。開通に先立ち、河口側から鉄道建設の資材を運ぶために蛇松線が敷かれている。河岸の機能が新しい鉄道の建設を支えたのであり、陸上交通と水上交通は接続しながら変化した。城跡の中央公園、本町の旧宿、北側の沼津駅は、町が異なる時代に持った中心を示す。旧街道の商業が続く一方、駅へ向かう南北の流れが加わり、都市の動線は東西の宿場町から広がっていった。", "地形図に三つの交通を重ねる\n読図では、まず狩野川の屈曲と河口への方向を確認し、旧街道を本町周辺から東西へたどる。次に城跡の中央公園と北側の沼津駅を置き、街道・川・鉄道がそれぞれ異なる向きの動線をつくることを見る。地形図からは、平地が広い方向と山が近づく方向、市街地と河川敷との関係も読み取れる。ただし旧城の堀や宿場の境界は現行図だけでは分からず、古地図や文化財案内図との照合が必要である。講演の問いは「沼津の中心は、旅人、領主、船乗り、鉄道利用者にとって同じ場所だったか」とできる。一つの宿を一点で示した地図から出発し、働きの異なる複数の場所へ分解することで、沼津が宿場であると同時に多面的な都市だったことを伝えられる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["狩野川", "本町周辺の旧宿場", "沼津城・三枚橋城跡"], "timeline": [{"year": "1579", "event": "武田勝頼が三枚橋城を築く"}, {"year": "1614", "event": "三枚橋城が廃城となる"}, {"year": "1601頃", "event": "東海道の宿駅として整備"}, {"year": "1777", "event": "水野忠友が沼津城を築く"}]}, "13": {"subtitle": "海と浮島低地の間に延びる宿と文化の往来", "summary": ["低地に挟まれた細長い足場\n原宿は、駿河湾沿いの砂礫の帯と、その北側に広がる浮島低地の間に位置する。沼津市の文化財保存活用地域計画によると、海岸沿いの千本砂礫州と愛鷹山の間に低地が残り、浮島沼が形成された。砂や礫が堆積してできた帯は背後の低地より高く、同じ平野でも土地の高さと水はけに違いがあった。宿を通る東海道は、この海岸に沿う帯状の土地を東西に結んでいた。街道の北には水の集まりやすい低地が広がり、南には外海が迫る。山を越える峠が見えなくても、道路や居住地の位置には、水に覆われやすい土地と利用しやすい土地の差が関わる。原の細長い町は、愛鷹山麓から海岸へ続く断面の中で、その中間に足場を得た宿として捉えられる。", "街道に沿って長く延びる宿域\n原宿は幕府領にあり、韮山の江川代官の支配を受けた。本陣は西町に1軒、脇本陣は東町に1軒あり、旅籠は25軒ほどであったと沼津市は説明している。一方、『宿村大概帳』に記された宿域内の往還は24町42間、約2.7キロメートルに及ぶ。現在地では大塚神明神社の東から富士浅間神社の西までに当たり、宿の範囲は街道に沿って長く延びていた。宿泊施設の数が限られていても、輸送を引き受ける地域の範囲が短いとは限らない。行政的な宿域の広さと、家が続く町並みの規模は異なるのである。原は、東海道に面する町と周辺を含むまとまりとして公用交通を支え、本陣や旅籠のある中心部がその休泊の拠点となっていた。", "旅籠と運送が同じ家にある\n原の経済を具体的に伝える家の一つが、白隠慧鶴の生家である。沼津市の紹介によれば、東海道に面した長澤家は沢瀉屋の屋号を持ち、旅籠と運送業を営んでいた。一つの家に休泊と荷物の移動が結び付いていたことは、宿場の仕事の重なりを示している。白隠は各地を行脚して故郷へ戻り、50年近く松蔭寺の住職を務めた。寺には全国から修行者が集まり、近隣の人々も教えを求めた。白隠自身も各地で説法を行い、書画を通じて禅の教えを広めた。人を受け入れる宿のある町が、宗教上の活動を通じて新たな来訪を生んだのである。街道は公用の荷物や一般の旅人を運ぶとともに、教えや書画、人の評判が地域を越えて伝わる経路にもなっていた。", "海に働きかける人々\n街道の南にある駿河湾では、海で働く人々の生活と信仰が育まれた。原に残る浜の供養塔は1841年、漁業の守護と水難者の供養に関わって建立されたものである。沼津市の説明では、原壱ヶ浦の漁業を守り、水難者を丁重にまつることで、豊漁と人々の幸福を願う性格を持っていた。関連記録が原宿渡辺八郎家文書に残る点も、浜の営みと宿の社会との結び付きを伝える。海岸は旅人が富士を眺める景観であると同時に、漁業を営み、水難の危険と向き合う場所であった。海と街道は並行して延びていても、そこで働く人の移動の方向や仕事は異なる。宿の南側には、東海道を東西に通過する人々とは別に、浜から海へ出て戻る暮らしの往来があった。", "庭園に集まる人と植物\n原には、植松家が営んだ帯笑園という交流の場もあった。文化庁の説明によれば、植松氏は16世紀後半からこの地で開墾や植林を進めた豪農で、植物を集め、花に親しむ家として知られた。東海道を往来する公家や大名などが庭園へ立ち寄り、園芸をめぐる詩文や絵画、植物の知識が交換された。土地を耕し樹木を育てる家の経済的な基盤に、街道を通る人々の関心が結び付いたのである。街道沿いの有力者は旅人を顧客として迎えるだけでなく、知識や趣味を共有する相手としても交流した。松蔭寺へ向かう修行者と帯笑園を訪れる人々は、異なる目的で同じ地域へ来ていた。原には休泊や輸送に加え、信仰と園芸文化を通じて人を引き寄せる拠点があった。", "高潮・火災と低地の改変\n原の町は、高潮や火災を受けながら続いてきた。市の解説には、慶長年間の高潮被害により現在の旧国道1号線付近から移ったとの伝承があり、1838年の火災も記されている。海岸に沿う位置は交通の通路として有利である一方、海からの災害を受ける条件も伴っていた。背後の浮島低地では、近代以降、放水路などによる排水が進み、水田や宅地への土地利用が広がった。旧街道の周辺は、宿の再建だけでなく、湿った低地を利用し直す事業によっても変化したのである。街道西方に続いた松並木にも消失した区間があり、道路の幅や沿道の姿は変わってきた。現在の市街地と農地は、海と沼の間で生活の場所を保ち、広げてきた時間の積み重なりである。", "富士の眺めの手前を読む\n地形図では、富士山の方向だけでなく、その手前にある海岸の帯、旧街道、鉄道、水路、愛鷹山麓へ続く低地を順に確認したい。縮尺を変えれば、宿の細長い町並みと、背後に広がる農地や排水系統という異なる大きさの空間が見える。現行図に湿地が少なくても、浮島沼の歴史を知れば、土地利用の変化を問う出発点になる。講演では「なぜ海沿いなのに、道路と家々はこの帯に並ぶのか」「町の小ささと交流の広さは一致するか」と問える。白隠の生家、松蔭寺、帯笑園、浜の供養塔を旧街道の南北に置くと、単線の旅程図から、信仰・生業・文化がつながる地域図へと見方が変わる。原宿は、目立つ峠がなくても移動に地形の条件があることを示す宿である。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["松蔭寺", "白隠禅師ゆかりの地", "帯笑園"], "timeline": [{"year": "近世初期", "event": "原宿が宿駅として整備される"}, {"year": "慶長年間頃", "event": "高潮被害による移転伝承"}, {"year": "1838", "event": "大火に遭う"}, {"year": "近代以降", "event": "旧東海道沿いに文化拠点が残る"}]}, "14": {"subtitle": "災害による移転が東海道の道筋を変えた宿", "summary": ["海から離れた宿の理由\n現在の吉原宿の中心は富士市の吉原商店街に重なり、海岸から内陸へ入った位置にある。しかし1601年、徳川政権が近世東海道の宿駅として位置付けた当初の宿は、今の鈴川・今井地区、吉原湊の渡船場に近い場所にあった。吉原を説明するには、現存する町だけでなく、元吉原、中吉原、新吉原という三つの位置を区別する必要がある。富士山南麓の広い土地がすべて同じように利用できたわけではない。海岸への近さは海の交通と関わる条件であると同時に、波や飛砂の影響を受ける条件でもあった。宿が海から離れた位置にあること自体が、被災と再建の歴史を含んでいる。いまの宿を地図上の一点に固定すると、この重要な過程が見えなくなる。", "二度の移転と町の連続\n富士市の博物館が紹介する中吉原宿は、1640年頃に宿場開設時の地区から、現在の富士警察署の北側付近へ移った宿である。その中吉原も1680年、台風の高潮により大きな被害を受け、さらに北西側の現在地へ移転した。ここで起きたのは家屋の移動だけではない。人々の仕事や宿の役目を続けながら、生活の場所を組み直す必要があった。市の説明では寺社も宿場とともに移っている。町の名前や祭祀、家の関係が引き継がれても、土地の条件は変わる。吉原は、同じ共同体が同じ場所に居続けることでのみ町が続くわけではないことを示す。災害を転機として場所が変わり、それでも宿としての役割と社会関係が持ち運ばれたのである。", "宿をつなぎ直す道\n宿場の移転に対応して、東海道の道筋も変えられた。東海道は最初から一本の完成した線として存在し、その線上に宿が順番に置かれただけではない。宿の場所が変われば、そこへ人と荷物を導く道の方も組み替えられる。吉原の左富士は、この変化を示す題材である。西へ向かう旅の中で富士山が左手に現れる区間は、道が北へ回り込む経路と関係する。旅人が見た景色にも、宿と道の位置の変化が表れていた。現在地の町は、災害の後も継立を続けるために、街道と家並みを改めて結び直した場所である。宿の中心を内陸へ移すことは、旅人の経路と周囲の集落からの接近路の双方を変え、海岸に沿う交通の形を組み替える出来事だった。", "宿の運営を担った家々\n吉原の問屋場は人や荷物の継立を取り仕切り、問屋、年寄、帳付、人馬を指図する役などが仕事を分担した。博物館の文書研究によると、本陣・脇本陣や有力な家が問屋・年寄役を担うことが多かった。1833年の史料には2軒の本陣と3軒の脇本陣が記され、宿泊を受け持つ家々が宿の行政にも関わっていた様子が分かる。公用の移動を維持するには、人足を集め、馬を割り当て、費用を記録し、次の宿と連絡する組織が必要だった。宿泊の場を提供する家と、輸送の運営を担う家が重なることで、大規模な通行にも対応する仕組みがつくられた。宿場の移転はこうした役職と家の関係を引き継いで行われ、新しい街道沿いの町でも、公用交通の担い手が宿の中心を支えた。", "にぎわいと財政難は両立する\n宿がにぎわえば、その経営も安定するとは限らない。博物館が脇本陣鈴木家文書から明らかにした吉原宿の運営では、月の初めの20日を本宿、残る10日を加宿の伝法村が受け持った。1839年の会計には、通常の収入だけでは支出を賄えず、六郷川の渡船収益からの配当を受けてもなお負担の徴収が必要だった状況が見える。目の前を大量の人や荷物が通ることと、宿の共同会計が黒字になることは別の問題であった。運送の義務や人馬の調達を誰がどれだけ負担するかによって、宿の存続条件は変わる。ここでは後背地とは商品を売る市場だけではなく、宿駅の業務を分担する村々でもある。地図に見える街道沿いの町の外へ、宿の実際の支えが伸びていた。", "分岐点の商業と本陣の空間\n吉原からは大宮を経て甲州へ向かう道、十里木方面へ向かう道も分かれ、魚や塩などを運ぶ南北の交通と東海道の往来が接していた。宿には旅籠だけでなく呉服屋、八百屋、酒屋などがあり、旅人と住民の需要が重なっていた。一方、長谷川本陣の模型からは、街道に面する荷物の置き場、貴人のための玄関や座敷、家族が暮らす部分の配置を読み取れる。宿の建物は、人の身分、移動の目的、荷物の扱いに応じて空間を分けていたのである。大きな敷地を一つの旅館として見るより、宿泊、運営、家の生活が同居する場所として理解する方が、町の実態に近い。街道という公共の動線が、個々の家の内部構成にまで影響していた。", "移転の軌跡を地図に戻す\n地形図の拡大図では、新吉原の旧街道が商店街を通り、折れながら西へ向かう様子に注目できる。一方、元吉原や中吉原との関係は、海岸まで含む広域図に切り替えると理解しやすい。三つの宿の位置、海岸線、川、東海道の旧経路を時期ごとに重ねれば、海からの距離を変えながら交通の中心を維持した過程が見えてくる。現在の田子の浦港や河川改修後の形を、近世の海岸や水路と同一視しないことも必要である。吉原の事例が示すのは、道路と宿場の先後を一度決めれば済むわけではないということである。既存の道が宿を支え、災害で宿が移れば道がそれを追う。その往復の中で、地域の交通と町の形がつくり直されてきた。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["左富士", "吉原商店街", "吉原湊ゆかりの地"], "timeline": [{"year": "1601頃", "event": "元吉原が近世宿場として位置付けられる"}, {"year": "17世紀前半", "event": "中吉原へ移る"}, {"year": "1680", "event": "高潮被害で現在地付近へ移転"}, {"year": "近世後期", "event": "本陣・脇本陣を中心に運営が整う"}]}, "15": {"subtitle": "山側への移転を町割りと家の履歴から読む", "summary": ["山と海に挟まれた町の幅\n蒲原宿は、北側の山地と南側の駿河湾に挟まれた細長い土地に展開した。東には富士川があり、東西の移動には、山裾の通路に加えて大河を渡る条件が関わる。現在は山麓の旧街道に対して、南側に鉄道や幹線道路が並び、限られた幅の中に時代の違う交通路が重なっている。近世の宿は東木戸と西木戸によって出入りの範囲を区切られ、静岡市の解説マップでは、その間は626間、約1.15キロメートルとされる。街道に沿って本陣や問屋場、旅籠、商家がまとまり、東西に長い町を形成した。山の傾斜が弱まる裾の部分に街道と家並みが続く配置は、平地の幅が限られた地域で、交通と暮らしの空間を確保した形として理解できる。", "一つの宿に二つの位置がある\n蒲原にも、近世の制度より前から交通と居住の歴史があった。1601年に徳川政権の宿駅制度へ組み込まれた当初の町は、現在残る宿より海側に位置していた。静岡市の志田家住宅の解説によると、旧蒲原宿は今の古屋敷を通る東海道にあり、1699年の高波により壊滅的な被害を受けた。翌1700年、幕府の許可を受けて東海道が付け替えられ、新蒲原宿が設けられた。志田家もこの移転に伴い、現在の蒲原三丁目へ移ったという。宿の役目と住民の生活は引き継がれたが、それらを受け入れる土地と道の配置は変わった。海側の旧道と山側の新道が存在することは、宿場の名が同じでも、その町並みや旅人の通る線が一定ではなかったことを示している。", "道を通し直し、町を組み直す\n移転後の宿では、街道に沿って本陣、問屋場、寺社、住宅が配置され、公用交通の仕組みが組み直された。蒲原には東西の本陣があったが、18世紀半ばに東本陣が絶え、その後は平岡家の西本陣が役目を続けた。問屋場では、荷物の継ぎ送りや人馬の手配に加え、宿泊の調整も行った。問屋を務めた渡邊家は木屋と呼ばれ、材木を扱う商家でもあった。宿駅の役職と住民の商業活動が、一つの家の中で結び付いていたのである。移転は建物の並び替えだけでなく、仕事を続けるための再編でもあった。現存する渡邊家の土蔵などの建物は、旅行者の目に映った宿泊施設の背後に、物を保管し商売を営む家々の経済があったことを伝える。", "宿場の仕事が家に残る\n蒲原の特色は、宿の働きを個々の建物の来歴から説明しやすいことである。街道沿いに残る和泉屋は江戸後期の旅籠で、静岡市の説明では本陣の向かいにあった。狭い間口に対して奥行きの長い構造を持ち、現在も看板掛けや二階の手すりなどに旅籠の姿を伝える。道に面する入口と、奥へ続く生活・作業の空間との関係は、宿場の敷地の使い方を考える材料になる。本陣と旅籠が同じ街道沿いにありながら、利用する人や役目を異にした点も重要である。移動を支えるサービスが、限られた間口を持つ町家の連なりに組み込まれていた。通行量だけでなく、滞在する人をどのように受け入れたかを見ることで、宿の経済を建物の内側まで具体化できる。", "旅人だけを相手にしない商家\n志田家は、宿場の生活を支える生産と流通を担った商家である。1842年には居宅の南側に醤油醸造の工場を設け、油や塩も販売し、地主として米作にも関わった。道沿いの敷地に、生産、販売、居住の機能が重なっていたのである。宿泊や継立とは異なる仕事が、地域の毎日の暮らしを支えていた。主屋の東側部分は1854年の安政東海地震で被災したが、一部は残り、直後の修復・再建を経て現在に伝わる。明治期には西側部分も増築された。宿場の建物は一度建てて完成するものではなく、家の仕事、家族の暮らし、災害からの復旧に応じて形を変えた。表の街道から裏の工場まで続く敷地には、旅人を迎える町を支えた日常の営みが刻まれている。", "近代の改築も宿場の歴史\n蒲原の建物は、すべてが江戸時代のまま保存されているわけではない。旧五十嵐邸はもとの町家を、1914年の歯科医院開業に際して洋風に改築し、その後も増築した建物である。外観と内部に異なる時代の特徴が同居すること自体が、宿場の町が近代にも使われ続けた証拠となる。医療という新たな需要が、既存の街道沿いの敷地と家屋を利用したのである。古い町並みの価値は、一つの時点で変化を止めたことだけにあるのではない。道や敷地の骨格を受け継ぎながら、用途と外観を変えて暮らしを続けたところにもある。宿駅制度の終焉の後を空白にせず、商家や医院、住宅としての履歴までたどると、現在の蒲原につながる時間が見えてくる。", "地形と町割りを二重に読む\n地形図では、山裾の傾斜が平地へ変わる位置、東西の木戸、旧街道の折れ曲がりをまず見る。次に古屋敷を通る移転前の道を補い、海側と山側の位置関係を比べると、宿の移動が地域の交通線をどう変えたかが分かりやすい。現行図の海岸線や道路は近代以降の改変を含むため、1700年の宿の設置時の景観そのものではない。建物の配置を詳しく読むには、地形図に加えて町割図や敷地図も必要になる。蒲原では、広い地形から宿の位置へ、さらに1軒の商家の表と裏へと縮尺を変えることで説明が深まる。災害による移転、街道を支える業務、住民の生業、近代の建物利用が、同じ土地に順次刻まれていることを確かめられる宿である。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["旧五十嵐家住宅・町並み", "志田家住宅", "薩埵峠"], "timeline": [{"year": "近世初期", "event": "宿場として整備される"}, {"year": "1699", "event": "高波被害を受ける"}, {"year": "1700", "event": "山側へ移転し東海道も付け替え"}, {"year": "近世後期", "event": "醤油醸造や商業の町として継続"}]}, "16": {"subtitle": "小さな宿の段丘と、海岸に連なる生活の道", "summary": ["海岸の町にも高さの違いがある\n由比宿は海に面した小さな宿場だが、海岸低地に一様に広がる町ではない。国土交通省に提出された由比地域の調査報告は、旧由比宿を周囲の低地より高い河岸段丘上に位置付けている。由比川より西の北田、町屋原、今宿などの低地とは、足元の条件が異なる。海岸からの距離だけでなく、川がつくった地形と数メートル単位の高さの差が、宿の立地を理解する鍵になる。山と海の間の狭い土地でも、河口付近の平地と少し高い面、斜面の裾では暮らしやすさが違う。由比宿が地域の東寄りにまとまり、その西に別の集落が続く配置は、地形と土地利用の違いを伴っていた。近世の宿の範囲と、現在まとめて由比と呼ぶ地域の広がりは一致しない。", "古い家と近世の宿駅\n由比は1601年、徳川政権による宿駅伝馬制の整備で東海道の宿として位置付けられた。地域の歴史紹介によれば、本陣職は鎌倉時代以来の由比氏につながる岩邊氏に認められ、代々岩邊郷右衛門を名乗った。近世の制度は、地域に根を持つ家を担い手として成立していたのである。町並みは約600メートルと短く、本陣と脇本陣、旅籠が街道沿いにまとまっていた。宿場の東西の入口では道を折り曲げた枡形が設けられ、その形は現在の道筋にも残る。規模の小ささは、宿駅としての機能が単純だったことを意味しない。人馬の継立、身分による休泊施設の使い分け、入口の管理が、短い町並みの中に組み込まれた宿であった。", "短い街道に奥行きのある生活\n由比地域の建物調査は、旧街道に面して間口が狭く、奥行きの長い敷地が並び、町家と蔵が置かれる形を記録している。道路に面した家の並びと、その裏側に続く生活空間が一組になっていた。表では旅人を迎え、商品や情報のやり取りをし、奥には家の暮らしや仕事を置くことのできる構成である。宿場の機能を街道の長さだけで捉えると、この奥行きは見えない。各家が正面を道へ向けることで町の連続した姿が生まれ、その背後には土地の広さや家ごとの仕事の違いがあった。本陣を務めた家も、通常の住民の生活から切り離された建物ではなく、地域社会の一員として宿の役目を引き受けていた。小さな宿場は、土地と人の働きを密に重ねた空間でもあった。", "宿の外に続く半農半漁の地域\n由比川を西へ渡ると、北田、町屋原、今宿、寺尾、倉沢へと街道沿いの集落が続く。調査報告は、これらの地区で半農半漁の生活が営まれたと説明する。由比宿の短い町並みの先にも、人々が住み、耕し、海で働く生活の道が伸びていた。近代になると、紙、ミカン、桜えびなどが地域外へ販路を広げ、養蚕や製茶、海産物や肥料の取引も展開したことが市の文化財保存活用地域計画に記されている。宿駅が担った公用交通と、住民の生産・販売の活動は、重なりながらも同じものではない。宿の制度が終わった後にも町が続いた背景には、東海道を通過する旅人だけに依存しない生活と経済があった。海岸の集落群を一体で見ると、その厚みが分かる。", "桜えびの町になるまで\n今日の由比を代表する桜えび漁が広がったのは、近世の宿場の成立から長い時を経た後である。市の地域計画によれば、1894年の漁獲をきっかけに漁法が工夫され、翌年には漁法の伝習が行われて蒲原側にも伝わった。海の資源に新たな漁具や操業方法が組み合わされ、加工と販売を伴う地域の仕事へ発展したのである。東海道線の開通後に地域産品の販路が広がったことも、交通手段と生業の結び付きの変化を示す。近世の旅人を泊める宿から、物産を地域外へ送り出す町への変化には、連続と転換の両方がある。由比の名物は古い宿場の歴史をそのまま引き継いだものばかりではなく、近代の技術と販路の発達によって新たに地域を代表するようになった。", "交通が集中する地形と斜面\n由比の西側では山が海岸へ迫り、陸上交通のために使える土地が狭くなる。近代以降は、その限られた場所に東海道本線、国道1号、東名高速道路が集まった。富士砂防事務所の説明では、この地域は1961年の寺尾地すべりや1974年の七夕豪雨などで大きな土砂災害を受けている。交通の集中は地域の重要性を高める一方、斜面が動けば複数の経路が同時に影響を受ける条件にもなる。現在は排水などの地すべり対策によって、幹線交通を維持する取り組みが続く。宿場時代に山沿いの道を通ることと、現代に大規模な施設で交通路を保つことは方法が異なるが、狭い海岸を東西の移動に使うという課題は共有している。由比の地形は、移動の歴史を現在へつなぐ具体的な舞台である。", "本陣の町と広い由比を読む\n現在、本陣跡には由比本陣公園があり、1994年に開館した東海道広重美術館が宿場の記憶を伝えている。地形図では、この本陣周辺と由比川、宿の東西の道の折れを確認すると、約600メートルの町並みのまとまりを捉えられる。さらに西へ視野を広げると、駅や港の位置が旧宿の中心と異なること、山裾の集落と海岸の幹線交通が別の帯をなすことが読み取れる。宿中心の拡大図は町の構造に、広域図は薩埵峠方面までの交通条件に適している。由比は一つの縮尺だけでは説明しにくい。小さな宿の場所を正確に押さえたうえで、その外に続く農漁村、近代の港と鉄道、斜面を支える施設へ広げると、海岸に暮らす人々と通過する交通の関係が見えてくる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["由比本陣公園", "東海道広重美術館", "薩埵峠"], "timeline": [{"year": "中世", "event": "由比氏ゆかりの地域として展開"}, {"year": "1601頃", "event": "近世宿場として整備"}, {"year": "近世", "event": "枡形を備えた小規模宿場として機能"}, {"year": "近代以降", "event": "本陣跡や町並みの保存が進む"}]}, "17": {"subtitle": "山へ分かれる道と川越、外交使節を迎えた宿", "summary": ["海岸の道と山へ入る道の接点\n興津宿は、興津川が山地から海へ出る場所の西側にあり、東海道から身延・甲府方面へ向かう道が分かれる交通の接点である。東には薩埵山、西には清見寺背後の山が迫り、海岸を通る道と川の谷へ入る道が近い範囲で交わる。静岡市の小島陣屋跡に関する計画は、興津周辺を古代以来の交通と軍事の要地として説明している。海沿いに東西へ移動する人にとっては、峠と川越を控える地点であり、甲斐から来る人にとっては、海と東海道へ出る入口だった。道の分岐は単なる地図上の交差点ではなく、異なる地域の人や物が出会う場所である。海岸の細長い町と北へ延びる谷の関係が、興津の役割を支える基本的な地理条件となった。", "駅家・関・城から宿場へ\n興津の交通史は、近世の宿場指定から始まるものではない。『延喜式』に記される駅家の息津は現在の興津本町に比定され、周辺には清見関や岫崎関などが置かれた。中世には海岸や薩埵山を押さえる関があり、戦国期には今川氏の家臣興津氏が谷津山から続く尾根の先端に横山城を構えた。交通を支える場所は、同時に通行を監視し、軍勢の移動を押さえる場所でもあったのである。近世になると既存の道と集落を基盤に宿駅伝馬制度が整えられ、興津は公用の人馬や荷物を継ぎ送る宿となった。古代の駅家、中世の関や城、近世の宿は制度も役割も異なるが、東西と南北の交通が接する地域を利用した点でつながっている。", "川越を支える仕事\n宿の東にある興津川は、旅程の距離を測るだけでは捉えられない移動の条件を生んだ。県の文化資源データベースが紹介する川越遺跡では、旅人が川会所で越し札を買い、輦台や人足の肩車で渡ったしくみを伝えている。渡るための料金は水深によって変わり、水が深くなれば川止めとなった。興津側では川越人足36人を常備し、大規模な通行時にはさらに多くの人を動員したという。川の流量という自然の変化が、必要な労働と料金、旅人の待ち時間を変えるしくみだった。川越は川を横切る一瞬の行為ではなく、札の扱い、判断、運搬を含む組織的な仕事である。宿場と川会所の配置を合わせて考えると、移動の節目を支えた人々の働きが具体的になる。", "身延道と海の品物\n興津中町には身延山道の道標があり、東海道から北へ分かれる道の存在を今に伝える。この道は身延山への参詣だけでなく、甲州との物資の移動にも関わった。静岡市の地区資料によれば、のちに脇本陣となる水口屋の初代は、塩や魚を買い付けて甲州へ送る商人だった。1582年に初めて旅人を泊めたという伝承もあり、商業と宿泊のつながりを考える手掛かりとなる。内陸と海岸では手に入る品が異なるため、それを運ぶ道の入口には取引や休息の仕事が生まれる。参詣者、商人、荷物の運び手が同じ道を利用すれば、街道は宗教の道でも生活物資の道でもあった。興津の後背地は海岸沿いだけに限られず、興津川の谷を通じて山間部と甲斐側へ伸びていた。", "清見寺に集まった外交と文化\n興津を通ったのは国内の旅人だけではない。清見寺は朝鮮通信使が滞在し、詩文や書画を通じて交流した場所として知られる。静岡市の説明では、通信使は朝鮮王朝と徳川将軍の間の国書交換を担い、海路と陸路を使って往来した。清見寺にはその交流を伝える資料が残り、宿と寺院は、外交上の移動を受け入れる地域の拠点にもなっていた。寺の存在は、単に通り道の風景という以上の意味を持つ。まとまった人数を迎える場所、文化を交わす場、記録や作品を残す場として機能したのである。身延への参詣と朝鮮通信使の往来を並べると、興津が扱った移動の距離も目的も一様ではなかったと分かる。海岸の宿の中に、地域交通と国際交流が重なっていた。", "宿場から滞在地へ\n明治以降、興津には伊藤博文や井上馨らの別荘が置かれ、西園寺公望は坐漁荘を住まいとした。江戸時代の公用交通を支える宿という役割に、保養や政治・文化上の交流のための滞在地という性格が加わったのである。海を望む温暖な土地という条件が、移動の途中で泊まる場所から、滞在そのものを目的とする場所へ読み替えられたともいえる。既存の宿泊や接遇の経験と、近代の交通による来訪が重なることで、古い宿場は別の形で人を迎え続けた。清見寺、旅館、別荘を並べると、それぞれの時代に異なる人々が興津へ引き寄せられたことが分かる。地形が同じでも、誰が何のために移動するかによって、その土地が持つ意味と経済的な価値は変化してきた。", "谷口と海岸を一緒に見る\n地形図では、宿場代表点だけでなく、東の興津川、北へ延びる谷と身延道の分岐、西側の清見寺を一組として捉えるとよい。清見寺背後の斜面と海岸の間に交通が集中する様子や、川の両岸で道がどうつながるかが読み取れる。川越遺跡を現代の橋と比べれば、同じ川を渡るための技術と仕事がどう変わったかも考えられる。宿中心の拡大図には本陣跡や寺を、広域図には薩埵峠と北側の谷筋を置くと、宿の内側と外側の関係が明瞭になる。興津は、東海道を東西にたどるだけでは説明しきれない宿である。渡河を支える労働、山間部へ向かう物流、参詣や外交、近代の滞在という複数の移動が、海と山の境にある町を異なる時代に支えていた。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["清見寺", "興津川", "水口屋ゆかりの地"], "timeline": [{"year": "1582伝承", "event": "水口屋が旅人を泊め始める"}, {"year": "1601頃", "event": "近世宿場として整備"}, {"year": "江戸時代", "event": "身延・甲州方面への分岐宿として機能"}, {"year": "江戸時代", "event": "朝鮮通信使を清見寺に迎える"}]}, "18": {"subtitle": "巴川の河口で、東海道と海の輸送が接続する", "summary": ["川の渡り口と湊の近接\n江尻宿は、巴川が清水の海へ流れ出る低地に発達した宿場である。東海道の旅人にとっては稚児橋で川を渡る町であり、物資の流通から見れば河川舟運と海運に接する町でもあった。江尻の特徴は、この二つの交通が近接していた点にある。ただし、宿場の江尻と河口の清水湊は、起源も役割も異なる。街道沿いの本陣や旅籠と、河岸の倉庫や船の荷役施設とは、同じ場所に集まっていたわけではない。低地にまとまった平坦面があり、川沿いと街道沿いへそれぞれ町を伸ばせたことが、陸上交通と水上交通を結び付ける条件になったと考えられる。江尻を海辺の宿という一語で説明するよりも、川を介して宿と湊が連なる地域として捉える方が、町の成り立ちを理解しやすい。", "城下町の基盤を受け継ぐ宿場\n近世の宿駅に定められる前、江尻には戦国期の城と町の蓄積があった。武田氏は江尻城などを築き、周辺には鍛冶町・鋳物師町・紺屋町といった職人の町を配置した。城の維持、軍需品の調達、船や陸路を使う輸送には、人と技術が必要だったのである。慶長6年（1601）に家康が東海道の伝馬制度を整えると、こうした既存の町が江戸と上方を結ぶ交通制度に組み込まれた。江尻は、何もない所へ宿を新設して道を延ばした例とはいえない。先行する道、渡河地点、城下の人口集積に、公用の人馬を送り継ぐ役割が重なったのである。城の存在によって生まれた商工業の基盤は、領主の軍事目的だけに尽くされるものから、往来する旅人や周囲の生活を支える基盤へと意味を広げていった。", "富士川・清水湊・駿府をつなぐ物資\n清水湊には、甲斐・信濃の年貢米が富士川を下って集まり、そこから江戸へ船で送られた。巴川河口付近には蔵や廻船問屋が置かれ、荷物の保管と積み替えが行われた。江戸時代の湊の中心は現在の港橋付近で、駿府町奉行の支配する蔵が十八棟あった。宿場に近い水際は、年貢を集め、保管する行政上の拠点でもあったのである。一方、巴川を利用する舟運は、駿府の都市生活や城の建設に必要な物資の輸送とも関係していた。ここでは、東海道を歩く旅人の流れと、重い米や建築資材を運ぶ流れを分けて捉える必要がある。同じ江戸と駿河の間を結ぶ場合でも、人と荷物がすべて同じ道を通るわけではなかった。大量の品物を扱う湊の近くに宿場があることで、商人の移動、商談、宿泊、荷の受け渡しが結び付く余地が生まれる。江尻の経済的な後背地は、歩いて行ける近村だけでなく、富士川流域や駿府まで、水路によって広がっていたのである。", "旅籠の多さだけでは測れない町の経済\n天保14年（1843）の記録では、江尻宿には本陣2軒、脇本陣3軒、旅籠50軒があった。これに対して家数は1340軒であり、宿の住民の大部分を宿泊業者とみなすことはできない。城下以来の職人、街道の商店、湊につながる仕事、周辺住民を客とする商いが、町の経済を厚くしていたと考えられる。宿駅の仕事には、人馬の手配や荷物の引き継ぎが含まれ、客が来た時だけ開ける商売とは異なる継続的な費用がかかった。大きな町であっても、旅籠の売上がそのまま公用輸送の維持費になるわけではない。江尻の規模を考える際には、通過客の消費に加えて、日常の商工業を営む多数の家が存在した点が重要である。複数の仕事が重なる町だからこそ、宿場という機能も地域社会の中に持続的に組み込まれたのである。", "河口の湊から近代港へ\n近代になると、清水の交通の重心はさらに海側へ移った。港湾の整備と茶の輸出が進み、駿府以来の町に集まる茶を清水港へ運ぶ鉄道も整えられた。徒歩の旅人と伝馬を中心に組み立てられた宿場の仕組みが役割を終える一方、江尻を含む地域全体は、港と鉄道による輸送の町へ組み替えられていった。後に清水市が生まれる際、市名をめぐって宿場側の江尻と港側の清水が対立したという経緯は、両者にそれぞれ町の歴史と自負があったことを示している。今日の市街地では連続して見える区域にも、異なる交通を担って成長した町が含まれている。近代化によって旧宿が単に消えたというより、その周囲に新しい港湾施設や交通路が加わり、町同士の結び付きと中心の位置が変わったのである。", "地形図で見る宿と湊のずれ\n地形図では、まず巴川の曲流と稚児橋の位置を確かめ、旧東海道を東木戸跡から清水追分方面へたどるとよい。そのうえで、街道から河口の清水湊へ向かう方向を見れば、宿の軸と港の軸が重なりきらないことが分かる。これは現在の地図と市の宿場案内図を重ねて得られる読図上の理解である。巴川の両側に広がる市街地は、川が町を分ける境界であると同時に、町をつなぐ通路でもあったことを考える手掛かりとなる。また、現在の岸壁や埋立地の形を、そのまま江戸時代の海岸線に読み替えることはできない。旧街道、川の渡り口、旧来の河口港、近代の海港を順に区別すると、江尻では交通の便利さが一地点に固定されず、輸送手段の変化に応じて移り変わったことが見えてくる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし", "主要施設：本陣 2軒 / 脇本陣 3軒 / 旅籠 50軒"], "sights": ["巴川", "江尻城跡周辺", "清水湊"], "timeline": [{"year": "戦国期", "event": "江尻城下の町として展開"}, {"year": "1601頃", "event": "宿場として位置付けられる"}, {"year": "近世", "event": "宿場と清水湊が連動して発展"}, {"year": "近代", "event": "鉄道と港湾整備で交通構造が変化"}]}, "19": {"subtitle": "大都市の中に置かれた宿駅と、都市を支えた治水", "summary": ["安倍川の扇状地にある政治都市\n府中宿は、安倍川が山地から平野へ出る所に形成した扇状地の上に位置する。北には賤機山が延び、東には谷津山があり、その間と南側に駿府の町が広がった。駿河湾の海岸に直接接する場所ではなく、平野の奥に政治の中心が置かれたのである。川が運んだ土砂は広い市街地を築く場所を与える一方、洪水の流れが入り込む危険ももたらした。したがって、府中の立地を水害のない平地と説明するのは適切ではない。城、町、街道を置ける地形があり、それを堤防や水路によって都市として維持した点に特徴がある。東海道から見れば、山と海の間の通路にある宿であり、駿河全体から見れば、山間部と海側の低地を束ねる行政・消費の中心であった。この二つの広がりが府中の大きさを支えた。", "国府・今川・徳川の町の上に重なる宿\n府中という名は駿河国府の所在に由来し、駿府は今川氏の本拠を経て、徳川家康の城下町として大きく整備された。近世の宿駅制度ができる以前から、政治権力、人々の居住、物資の集積が重なっていたのである。大御所家康が駿府に置いた政治の場は、城だけで完結せず、家臣の屋敷や商人・職人の町を必要とした。東海道はその都市を通る道として、各地からの人と情報を受け入れた。府中では、道と宿の先後を二者択一で問うより、既存の都市を広域交通の継立拠点に編成した過程を見ることが重要である。しかも、城下全体をそのまま宿場と呼ぶと、政治都市の範囲と宿駅業務の範囲を混同する。大きな駿府の町の一部に、本陣や問屋場などの宿駅施設が配置され、都市の日常生活と公用の通行が同じ街路を使っていたのである。", "伝馬町に集まる業務と都市の費用\n府中の宿駅機能は、上下の伝馬町や本陣・脇本陣の配置を手掛かりに把握できる。伝馬とは、旅人を泊めることだけでなく、命令や荷物を次の宿へ送り継ぐための人馬を用意する仕組みであった。城下に多くの家があるからといって、すべての家が同じ役目を負ったわけではない。宿としての輸送を担う場所、一般の買物をする場所、職人が働く場所が、市街地の中で結び付いていた。こうした都市では、通行する大名の一行がもたらす需要と、常住する武士や町人の需要が重なる。往来の多さは商売の機会を増やすが、宿駅の運営には人馬の確保や調整の費用も生じる。宿場の経済力を旅籠の数だけで測れないのは、府中の場合とくに明瞭である。継立を続けられる条件は、大きな消費市場と、役務を分担する町の組織の双方にあった。", "家康の死後も続いた町と外港の関係\n家康の死後、駿府は大御所の政治都市としての特別な需要を失った。しかし、町が消滅したわけではなく、幕府の支配拠点として存続し、駿府九十六ヶ町が交代で町の運営を担った。町人たちは飢饉や災害に際して、家康の在城時以来の由緒を挙げ、支援を求めることもあった。都市の維持には、市場での売買だけでなく、支配者との交渉や町同士の協力が必要だったのである。また、山地の多い駿河では米の供給が重要な課題となり、清水湊に集まった甲州方面の米も地域の流通に組み込まれた。内陸の駿府と外港の清水は、役割の異なる二つの町として結び付いていた。府中のにぎわいは東海道の通過客だけが生み出したものではなく、周辺の農村、山地、港から食料や品物を受け入れて暮らす都市の需要にも支えられていた。", "町を成立させ続けた堤防\n駿府の都市空間を考える際、城の堀とともに目を向けたいのが、安倍川側の堤防である。駿府御囲堤、いわゆる薩摩土手は、家康による城の拡張に伴い、城下を洪水から守るために設けられた施設である。ここで重要なのは、築いた人物についての伝承より、町の安全を人工の施設で確保したという事実である。扇状地では平らに見える土地でも、高い所から低い所へ水が流れ、氾濫すれば道路や屋敷を横切る。堤防の整備は、建物を守ると同時に、街道を通れる状態に保ち、宿や商店の活動を支える条件でもあった。治水施設は一度造れば終わるものではなく、川や堤の状態を見ながら管理を続ける必要がある。府中の成長は、家康の城づくりという一度の出来事に加え、その後も都市の基盤を使い続ける人々の仕事に支えられていたと捉えられる。", "城下の広がりと宿の街路を分けて読む\n府中の地形図は、他の小規模な宿より広い範囲で見る意味がある。北の賤機山、中央の駿府城跡、西の安倍川を押さえると、都市が地形のどこに収まっているかを確認できる。次に伝馬町付近から旧東海道をたどり、城下の街路を曲がりながら安倍川の渡河方向へ向かう関係を見る。以下は現在の地形図と宿場案内図による読図上の着眼点である。城を中心に広がる市街地のまとまりと、旅人が連続して通った街路の筋とは一致しない。現在の静岡駅を中心に同心円状に町を捉える見方とも異なる。川との位置関係、堀の輪郭、山裾の方向を先に確認すれば、伝馬町が広い城下の中の交通業務の場であったことが理解できる。府中は、宿場を町全体の名称として使う場合と、具体的な宿駅の仕組みとして扱う場合の違いを示す好例である。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["駿府城公園", "伝馬町", "静岡浅間神社"], "timeline": [{"year": "1601", "event": "府中宿の宿駅機能が整備される"}, {"year": "江戸初期", "event": "上下伝馬町に問屋場が置かれる"}, {"year": "1616", "event": "徳川家康が駿府で没する"}, {"year": "近世後期", "event": "大都市駿府の一部として宿駅機能を維持"}]}, "20": {"subtitle": "峠の東口にある小さな宿と、宿を越える通信・生活圏", "summary": ["平野から谷へ入る場所\n丸子宿は、安倍川を渡って西へ進む東海道が、丸子川の谷へ入っていく場所にある。東側には静岡平野の広い低地が続く一方、宿の周囲では山が近づき、街道に利用できる平坦面は帯状に限られる。さらに西へ行けば宇津ノ谷峠があり、丸子は平野の旅から山越えの旅へ移る入口に当たった。峠そのものの高さだけでなく、登りにかかるまでの歩行や、雨で道が悪くなることも、人馬の負担を増やす。そこで休息や荷の調整、次の行程の準備をする場所が必要となる。丸子の地形は、広い町を四方へ展開するには制約があるが、通行者を街道沿いに集める条件でもあった。谷口の小さな平地に、道と川と家並みが近接する姿は、宿の規模と交通上の重要さが必ずしも比例しないことを示している。", "中世から続く道と山裾の文化\n丸子の宿としての歴史は中世にさかのぼり、近世の五十三次がそろった時に初めて人が住み始めた場所ではない。周辺には戦国期の丸子城跡があり、山裾には連歌師宗長ゆかりの吐月峰柴屋寺がある。城は交通を押さえる軍事的な位置、宗長の庵は駿府に近い山里の生活と文化の場という、異なる顔を持っていた。広域の街道が近くを通りながら、少し脇へ入れば山に囲まれた空間となることが、この地域の特徴である。慶長6年（1601）の伝馬制度整備は、このような道と集落の蓄積に公用輸送の義務を重ねた。丸子では、先行する往来が集落を支え、その集落が制度上の宿に組み込まれた後、継続する通行がさらに商いを育てたと捉えられる。道と宿は、長い時間をかけて互いの役割を強めてきたのである。", "限られた家並みで通行を受け止める\n丸子には本陣や問屋場が置かれ、町は公用の旅や荷物の送り継ぎを担った。問屋場は客の宿泊施設ではなく、必要な人馬を手配する仕事の中心である。現在も旧街道沿いには臼屋、かじ屋、とうふ屋などの屋号が掲げられ、住民の多様な仕事を知る手掛かりとなっている。小さな宿では、普段から備える力に対し、大人数が一度に通る際の需要が大きくなりやすい。市の解説によれば、近くの歓昌院は宿泊が混雑した時に旅人を受け入れていた。これは、街道沿いの旅籠だけで収容を完結できず、周辺の施設まで含めて対応した具体例である。旅人を泊めるには、部屋のほかに食料、燃料、水、働き手を確保しなければならない。谷の宿を成り立たせたのは、店先のにぎわいとともに、周囲の集落から供給を受け、急な需要を調整する仕組みだったと考えられる。宿場を一列の家並みだけで捉えると、こうした町の背後で支える仕事が見えにくくなる。", "紀州藩の飛脚が中継した町\n丸子の交通機能を際立たせるのが、紀州徳川家の七里飛脚の中継所である。これは江戸の藩邸と和歌山の間を結ぶ藩独自の通信機関で、街道沿いに中継地点を置いて情報を運んだ。丸子にもその役所があり、現在は跡を示す碑が残る。飛脚にとって重要なのは、町の人口の大きさや旅籠の多さだけではない。走る区間の長さ、地形による負担、次の走者へ確実に引き継げる体制が、通信を維持する条件となる。公用の荷物を送る宿駅と、一つの藩が設けた連絡の仕組みが、同じ東海道を使いながら重なっていたのである。丸子の位置は、旅人が一泊する地点としてだけでなく、情報が途中で止まらず運ばれるための節目としても意味を持っていた。宿場の機能を、人と物に加えて情報の移動から見ることのできる事例である。", "とろろ汁と、街道を離れる道\n丸子の名物であるとろろ汁は、地域の山芋と旅人の食事を結び付けた商品である。広重の絵にも描かれたことで、食べ物と宿の名前が広く結び付いた。名物が成立するには食材だけでなく、調理して供する店、立ち寄る人、味や店を伝える情報がそろう必要がある。農産物が街道沿いで一食の料理に変わることは、周辺の生産と旅の消費をつなぐ小さな経済の仕組みでもあった。一方、丸子の道は東西の本街道だけではない。歓昌院坂は牧ヶ谷へ通じ、寺院をつなぐ参詣の道にもなっていた。さらに西の宇津ノ谷には間の宿があり、明治には隧道が設けられた。丸子の営みは、旅の通過、地域の信仰、山越えの経路の変更と関わりながら続いたのである。現在も名物料理や工芸の体験が、人をこの地域へ呼び込む役割を担っている。", "狭い平地に重なる道と川を読む\n丸子の拡大地形図では、旧東海道の家並みと丸子川、それらの両側の山裾を一緒に見ると、宿が使えた土地の形が分かる。これは現在の地形から立地条件を読み取る方法であり、江戸時代の敷地境界まで復元したものではない。本陣や問屋場の跡を街道上の目印として、旅人の進む方向と谷の延びる方向を比べると、宿が地形に沿って線状にまとまったことを捉えやすい。また、幅の広い現在の道路と旧街道の位置関係から、交通の主流が変わっても古い家並みの軸が残り得ることが分かる。宇津ノ谷峠は宿中心の拡大図の外にあるため、峠までの関係は広域図で補う必要がある。宿の細部を見る縮尺と、安倍川から峠へ続く行程を見る縮尺を往復することで、丸子の小ささと、旅の途中で果たした役割の両方が理解できる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["丁子屋", "宇津ノ谷峠", "吐月峰柴屋寺"], "timeline": [{"year": "1601頃", "event": "丸子宿が宿場として整備"}, {"year": "江戸時代", "event": "峠越え前後の小宿として栄える"}, {"year": "江戸時代", "event": "紀州藩の七里飛脚が中継する"}, {"year": "近代", "event": "宇津ノ谷トンネル開通後も旧街道の記憶が残る"}]}, "21": {"subtitle": "宇津ノ谷の西口で、谷の集落を束ねた宿駅", "summary": ["山越えを終えた谷の出口\n岡部宿は、宇津ノ谷峠を西へ越え、岡部川沿いの谷を下った所に位置する。宿の周辺では東西の山が低地を挟み、南へ進むと平地が広がる。東海道全体は江戸と京を東西に結ぶが、岡部付近の道は谷の方向に沿って曲がり、局地的には南北の動きが目立つ。峠の西麓という説明に加えて、山中の狭い通路から、町を置ける谷底へ出る地点であることが重要である。丸子側から来る旅人には山越え後の休息の場となり、藤枝側から来る旅人には登りに備える場となった。周囲の山を一直線に横断するより、谷をたどる道の方が勾配を調整しやすいと考えられる。岡部の家並みが街道に沿って長く続く背景には、この地形に従う道筋と、通行者に接する場所を求める町の営みが重なっていた。", "既存の往来と、慶長七年の宿駅指定\n岡部には近世以前から往来の拠点としての歴史があり、鎌倉期以来の岡部氏との関わりも伝えられている。一方、近世東海道の宿としての指定は、慶長6年（1601）の最初の設定に続く、慶長7年（1602）である。ここでは、集落や宿泊の場が存在した時期と、幕府の人馬継立制度に正式に位置付けられた時期を区別する必要がある。岡部の指定は、東海道五十三次が一度の命令で同時に完成したのではないことを示す例でもある。宿の間隔は距離だけでなく、峠を越えて人馬を運ぶ負担にも関わる。岡部の位置からは、山越えの両側で継立を支える意味を読み取れるが、地形だけを理由に指定の経緯を説明することはできない。すでに人の通る道と集落があり、その上に近世の交通制度が段階的に整えられたのである。", "本宿と加宿が担った交通の仕事\n岡部宿は、本宿の岡部と加宿の内谷から構成されていた。加宿とは、中心となる宿とともに宿駅の役務を担う地域であり、一つの宿名の内側に複数の集落が含まれる仕組みである。天保期の記録を紹介した岡部町の解説には、本陣や旅籠のほか、問屋場、飛脚の店、商工業者、日雇い稼ぎや百姓の家が並ぶ様子が記されている。宿は、旅人を泊める専業の家だけで成立していたわけではない。街道に面した家々の仕事と、農業や日雇いの働きを結び付けて、継立や宿泊の需要に応じていたのである。人馬を用意する役務は、宿全体として継続して果たす必要があり、旅籠の繁閑だけでは運営を決められない。本宿と加宿を含む町の構成には、限られた家並みで交通の負担を分かち合い、必要な働き手を確保するという側面があった。", "柏屋から見える旅籠の仕事\n現存する大旅籠柏屋は、旅人を受け入れた建物の内部から宿場を考えられる場所である。みせの間、台所、一・二階の客室が残り、通りに向いた接客の場から、食事を準備し人を泊める場へと、1軒の中で仕事が組み立てられていたことが分かる。旅籠は、部屋を貸すだけでは営業できない。調理、配膳、掃除、寝具の準備には日々の労働が必要であり、食料や薪などを買い入れる費用もかかる。これは建物の機能から導ける経済上の理解である。周囲の農村にとって、宿は生産物を売ったり、働いて収入を得たりする相手となる。通過する客が落とす金が、食料の購入や人への支払いを通じて町の外へ回るからである。岡部の後背地は峠道の方向だけでなく、谷沿いの農村へも広がっており、宿泊業はその結び目にあったと考えられる。", "火災を越えて残った建物と、変わる地域の仕事\n柏屋の主屋は二度の焼失を経て、天保7年（1836）に再建されたものである。現在見られる建物は、宿場成立当初の姿がそのまま保存されたものではなく、災害の後に営業の場を建て直した結果である。木造の家々が道沿いに集まり、食事の用意に火を使う町では、建物の密集による便利さと火災への弱さが隣り合わせだった。再建された旅籠の存在は、人の通行を見込んで施設を再び整えるだけの需要があったことも示している。近代以降、岡部周辺では茶、みかん、筍などの農業が地域の仕事として重みを持ち、道路の改良によって峠越えや通過の仕方も変化した。のちに柏屋が保存・公開されたことで、かつて旅を支えた建物自体が訪問の目的となった。宿駅の役務を終えた町に、移動の歴史を伝える新しい役割が生まれたのである。", "谷底の広さと宿の範囲を確かめる\n地形図では、柏屋付近を中心に、岡部川と旧街道が谷の中をどのように並走するかを見る。東西の等高線が近い部分と、南側へ低地が広がる部分を比べると、町を置ける土地の幅の違いが読み取れる。内谷を含む宿のまとまりを考えるには、柏屋周辺だけを切り取るより少し広い範囲が必要である。現在の地形図から得られるのは、道が谷に沿うことや、街道沿いに家並みを伸ばしやすいことなど、立地についての手掛かりである。江戸期の宿境や役務を負った家の範囲は、歴史資料で補う必要がある。また、宇津ノ谷峠そのものと谷口の宿は別の場所にあり、峠の険しさと宿内の生活空間を分けて見ると理解しやすい。拡大図に見える町の細長さは、谷の自然条件と、本宿・加宿をつなぐ制度の両方に照らして読むことができる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["岡部宿大旅籠柏屋", "宇津ノ谷峠", "内谷地区"], "timeline": [{"year": "1602", "event": "岡部宿が宿駅に指定される"}, {"year": "江戸時代", "event": "本宿岡部と加宿内谷が連携して機能"}, {"year": "1836", "event": "柏屋主屋が再建される"}, {"year": "近代以降", "event": "宿場建築の保存活用が進む"}]}, "22": {"subtitle": "東西の街道と、山・平野・海の商いが交わる町", "summary": ["志太平野の北側に集まる道\n藤枝宿は、山地から開けた志太平野の北側に位置し、瀬戸川周辺の低地と丘陵の縁に家並みを伸ばした。宇津ノ谷のように一つの狭い谷へ通行が絞られる場所とは異なり、周囲へ道を分け、近在から人と品物を集められる条件があった。東海道は東西を結ぶが、藤枝の生活圏はその方向だけに広がるものではない。北側の山間部、南の農村、さらに海辺との関係が町の商いを支えた。地形的には、山から来る道が平野の道と接する位置と捉えられる。山間部の産物を持ち出す人、平野で暮らす人、遠くから街道を通る人が同じ町を利用するため、通過する旅人の数だけでは藤枝のにぎわいを説明できない。広域交通の宿であると同時に、周囲の村々が買物や取引のために向かう中心地だったのである。", "田中城の城下と宿場の重なり\n藤枝を特徴付けるもう一つの条件が、田中城との関係である。江戸時代の宿には本陣や旅籠が並び、下伝馬町には城へ通じる大手口があり、周辺には武家屋敷も置かれていた。つまり、街道を通る人のための町と、城を中心とする町が接していたのである。旅人を客とする商人に加え、城下の武士や日々の暮らしを相手とする商人・職人にも仕事が生まれた。宿の利用者は通り過ぎるが、城下の住民は継続して食料や生活用品を必要とする。この二種類の需要が重なることは、商業の幅を広げる条件になる。藤枝の家並みを一本道の宿場としてだけ見ると、田中城へ向かう横のつながりが抜け落ちる。大手口という接点を押さえると、政治の中心と交通の中心が少し位置を違えながら、互いに町の形成を支えていたことが分かる。", "二つの伝馬町と、働く人々の分担\n藤枝では慶長6年（1601）に問屋場が置かれ、その6年後に田中城の大手口側にも問屋場が設けられたため、上伝馬と下伝馬という区別が生まれたと市の解説にある。問屋場には責任者の問屋だけでなく、補佐をする年寄、記録を付ける帳付、人馬を手配する馬差などが詰めた。継立は、荷物を運ぶ力仕事と、人数・馬数・行先などを扱う事務が組み合わさった仕事だったのである。広重の藤枝の図が描く人馬継立の場面も、このような組織を背景にしている。絵に見える荷や馬だけでなく、その背後で手配する人を含めて見ると、宿駅の機能が具体的になる。問屋場が二か所に置かれたという経緯は、近世の道が完成形の施設を一度に並べたものではなく、城下と宿の発達に応じて、交通を担当する場所も整えられたことを示している。", "山海の品物が出会う市場\n藤枝の市では、北の山々から茶や椎茸、平野から米、海辺から魚介が集まった。日本遺産の解説が挙げるこれらの品目は、藤枝が性質の異なる生産地域を結ぶ市場だったことを示している。山村で手に入りにくい品物を平野や海側から買い、平野の住民は山の産物を求める。生産地の違いが取引を生み、町に商人が集まる理由となったのである。東海道を旅する人も、ここで食事をし、必要な物を調達した。街道のにぎわいは、その地域市場にさらに客を加える働きを持ったと考えられる。逆に、普段から品物が集まる町であることは、多くの通行人を受け入れる条件にもなる。宿の成立と町の繁栄を、街道の人流だけから一方向に説明することはできない。藤枝では、地域の商いが宿駅を支え、宿駅を通る人が商いの機会を広げる関係があった。", "周辺農村が負う役と地域の維持\n宿の活動を支えた村々には、利益だけでなく負担もあった。藤枝市の文化財保存活用地域計画は、周辺の村に助郷が課され、重い負担となる一方、宿が稼ぎを得る場所にもなったことを指摘する。助郷は、宿で不足する人馬を周囲から補う仕組みであり、交通の多い時に村の働き手や馬を動員する必要があった。農業に必要な労働力と宿駅の要求が重なることは、村にとって調整すべき問題になる。また、田中藩の村々を大井川の洪水から守るため、江戸初期には千貫堤が築かれた。宿の背後にある農地の維持も、地域の経済を考える上で欠かせない。近代に鉄道が通り、駅を中心とする市街地が旧宿の南側に成長した後も、旧東海道沿いには商業の集積が残った。藤枝の中心は一つの場所だけで固定されず、交通手段の変化に応じて複数のまとまりを持つようになった。", "街道の軸と城へ向かう軸を読む\n藤枝の地形図は、現在の藤枝駅ではなく、旧宿の家並みを中心に見ることが出発点となる。瀬戸川、周辺の丘陵、旧東海道の筋を確認し、東側の下伝馬方面から田中城へつながる方向に目を移す。宿の東西の軸と城へ向かう道の関係は、現在の地図と歴史資料を照合して捉えられる。さらに範囲を広げれば、北の谷筋と南の平野が宿を取り囲む配置を確認でき、山海の市場という説明に空間的な裏付けを与えられる。ただし、特定の品物がどの道を何年に通ったかまでは、地形だけから決められない。拡大図で家並みや道の曲がりを見た後、広域図で背後の農村や山地へ視線を広げると、藤枝を一つの通過地点から、周辺の生産と消費を集める町へと捉え直せる。城下町、宿場町、市場町という複数の性格が、地図上でも異なる方向を持って現れるのである。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["田中城跡", "上伝馬・下伝馬町周辺", "蓮華寺池公園"], "timeline": [{"year": "1601", "event": "問屋場が置かれ宿場として整備"}, {"year": "1607頃", "event": "下伝馬側にも問屋場が設けられる"}, {"year": "江戸時代", "event": "山・平野・海の物資が集まる市場町として発展"}, {"year": "近代", "event": "旧街道沿いに町の記憶を残しつつ市街地化"}]}, "23": {"subtitle": "大井川の流路と治水が、宿の場所と仕事を変えた", "summary": ["大河の左岸にある宿\n島田宿は、大井川の左岸、東側の平地に発達した宿場である。旅人にとっては西へ進む行程を大きな川に遮られる地点だったが、その川は宿を載せる平野をつくった存在でもあった。山地から大量の土砂を運ぶ河川の下流では、広い河原の中で流れの位置や水量が変わる。水が少ない日の歩けそうな川原と、雨の後に流れが広がる川とでは、渡る難しさが全く異なる。島田の交通を考えるには、現在の堤防と橋で固定された川の姿から離れ、流路と通行条件が動く川を前提にする必要がある。宿は川岸の一点だけで成り立つものではなく、家々を置く場所、川へ向かう道、渡る場所を組み合わせて機能した。土地が広く平らであることと、宿が安定して続くことが同じではないと、島田の歴史は具体的に示している。", "元島田と本通の間を移った宿\n島田では、川の変化に応じて宿の位置も変わった。もともと山沿いの元島田付近にあった宿は、天正の瀬替えで大井川の流れが南へ移ると、より近道となる現在の本通付近へ移った。しかし慶長9年（1604）と翌年の洪水で被害を受け、一時は元島田へ戻っている。その後、築堤によって流路が安定すると、慶長19年（1614）に再び本通へ移った。これは、道を短くする利益と、水害から家を守る条件が衝突した事例である。近道を取れる土地が現れても、安全に暮らし宿の役務を続けられなければ、町は定着できない。宿の位置は、自然に定まった渡河点だけで決まったのではなく、治水工事によって使える土地をつくる過程で選び直された。島田の場合、道と宿の関係には、河川の変化と人為的な河道の管理という第三の要素が強く働いていた。", "水の状態を料金と労働に置き換える川越\n大井川の川越では、川庄屋や年行事が置かれ、水深を調べ、渡るための料金や人足の仕事を管理した。元禄9年（1696）には川庄屋と年行事が正式に任命され、制度が整えられていった。旅人は川札を買い、必要な人数の人足によって肩車や連台で運ばれる。水の深さなどによって料金が変わるため、川の自然状態が、その日の旅費と必要な労働力に直接結び付く仕組みであった。宿場の問屋場が次の宿までの人馬を手配するのに対し、川越には、流れを見て渡すための専門的な管理が必要だったのである。架橋や渡船を認めない交通制度と、変動する河川の条件が重なって、この仕事が成り立っていた。徒渉の存続を一つの軍事目的だけに還元するより、具体的な運営と、渡河に依存する人々の仕事を捉える方が、島田の実態に近づける。", "川留めが生む需要と、川越を支える費用\n増水して川留めになると、旅人は渡れる日を待たなければならず、宿泊や飲食の需要が増えた。ただし、それを宿の住民すべてに等しく利益をもたらす出来事とみなすことはできない。部屋を持つ旅籠、食料を売る商人、実際に人を担ぐ川越人足では、仕事と収入の成り立ちが異なる。川を渡れない時間には宿泊需要が増える一方、渡河という作業そのものは止まるからである。川越の札場や番宿は、料金の処理と人足の仕事を支える具体的な施設だった。周囲の村々も、人馬の提供や河岸の維持などを通じて交通を支えた。宿泊代や川越賃として入る金の背後には、食料の供給、働き手の確保、施設と道の維持がある。島田のにぎわいは、自然の難所から自動的に生まれたものではなく、その難所で多数の人を受け止め、運ぶ仕組みを維持した結果でもあった。", "川越の廃止と木材の町への展開\n明治3年（1870）に川越制度が廃止され、通船や架橋が可能になると、川を渡すことを前提にした仕事は大きな転換を迫られた。その後の島田では、大井川上流から運ばれる木材を扱う木工業が発達し、箪笥や木箱などを製作する町としての性格を強めた。上流の森林と下流の加工の場をつなぐ点では、川は交通を遮るものから、資源を運ぶ方向へも使われていったのである。もちろん、橋ができただけで新しい産業が成立するわけではなく、木材を集める事業、加工技術、販売先が必要となる。交通制度の変化は、そうした仕事の組み替えと結び付いて町を変えた。現在保存される川越の施設は、宿場全体が昔の姿で残っていることを意味しない。移築や保存を経た建物と遺跡によって、すでに役割を終えた渡河の仕組みを読み取れるようになっている。", "宿の中心から川岸までを一緒に見る\n島田の地形図では、本通の旧宿と、河原町の川越関係の遺跡を同じ範囲で見ることが重要である。家並みの中心と渡河の業務が集まる場所には隔たりがあり、旅人は町を通った後、川へ向かう道をさらに進んだ。大井川の広い河原、堤防、旧街道の向きを合わせて見ると、宿と川岸の間にどの程度の空間があるかが分かる。また、元島田方面の山裾と本通付近の位置関係は、宿の移転を考える手掛かりとなる。これらは現地形図による比較であり、当時の流路をそのまま復元するものではない。昔の河道や堤を確かめるには、絵図や発掘・保存調査の資料を重ねる必要がある。少し広い縮尺を保つことで、島田は川越の建物が並ぶ一角だけの町ではなく、河道変化、治水、居住と交通の配置が一体となって成立した宿だったことが見えてくる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["島田宿大井川川越遺跡", "島田宿本陣跡", "蓬莱橋"], "timeline": [{"year": "近世初期", "event": "大井川左岸の宿場として整備"}, {"year": "1696", "event": "川庄屋・年行事が正式に任命される"}, {"year": "江戸時代", "event": "川越制度の中心地として機能"}, {"year": "近代", "event": "河川改修と交通の変化で宿場機能が変わる"}]}, "24": {"subtitle": "大井川と牧之原の坂に挟まれ、川越から茶業へ転じる", "summary": ["東に大河、西に台地の坂\n金谷宿は、大井川右岸の平地と、牧之原台地の縁が接する場所にある。東には川を渡る行程、西には金谷坂を登って進む行程が控え、一つの宿で川と坂という異なる移動の負担に向き合う位置だった。対岸の島田では宿の周囲に平地が広がるのに対し、金谷は背後に台地の斜面が迫る。川沿いの土地と台地上の土地では、利用の仕方も往来の条件も異なるのである。東海道の道筋は、その高低差をつなぐために坂を取り付け、平地側では川岸へ向かった。金谷の立地は、単に大井川の西岸に宿を一つ置いたというだけでは説明しきれない。川を越えた人馬が次の登りへ向かい、逆方向の旅人は坂を下って渡河を待つという、地形の切り替わる場所であったことが重要である。", "大きな宿泊需要を受け止める家並み\n金谷は近世の宿駅整備によって東海道の宿に位置付けられ、川向こうの島田とともに幕府の直轄領であった。天保14年（1843）の宿には本陣3軒、脇本陣1軒、旅籠51軒があり、問屋場や助郷会所も置かれていた。川と坂に挟まれた町で、多くの人を泊め、公用の通行にも対応する施設がそろっていたのである。本陣と旅籠は利用者や扱う役務が異なり、宿全体としてさまざまな身分や人数の旅行者を受け止めた。川留めの際には寺が休泊の場となる例もあり、収容は街道沿いの旅籠だけに限られなかった。町の規模は家並みの長さだけで測れるものではない。限られた範囲に何を置き、混雑した時に周囲のどの施設まで利用できたかが、宿の対応力を左右した。金谷では、渡河が予定どおり進まないことも含めて、人を受け入れる仕組みが必要だった。", "定宿の記録が示す継続した取引\n金谷の宿泊業は、川留めで来客が増えるのを待つ商売だけではなかった。島田市が公開する平井家文書の目録には、天保4年（1833）、米屋藤兵衛が東本願寺側の定宿となり、関係者や飛脚の通行にも支障なく対応すると約した記録がある。東海道の各宿に定宿を定めた一覧には、金谷と島田の宿の名も載っている。また、嘉永3年（1850）の参宮旅行の定宿記にも米屋の名が見える。これらの記録からは、道中の宿同士や旅行する集団との間に、継続的な取引関係があったことが読み取れる。宿を選ぶ基準には、その日の空室だけでなく、前もって知られた信用や、手配を任せられる関係が含まれていたと考えられる。金谷は孤立した川岸の町ではなく、遠方まで続く宿泊の連鎖の一地点であり、地域外との営業上のつながりを持っていたのである。", "川越の収入と、周囲が負う交通の役\n金谷の川越は対岸と対応して営まれ、川を渡す人足の働きと、宿泊・飲食の仕事を生んだ。一方、公用の荷物を次へ送るための人馬は、宿だけで足りなければ周辺の村々から補わなければならなかった。助郷会所が宿に置かれたことは、町の交通機能が周囲の負担を組み込んでいたことを示す。宿の財政を考える際には、川越賃や宿泊代として入る金だけでなく、働き手、馬、飼料、日々の物資をどこから調達したかが問題となる。村から見れば、宿は生産物を売り、稼ぎに出る相手であると同時に、人馬を求められる相手でもあった。また、大井川の流路が変わった後の土地では新田開発も進んだ。川沿いの農地を維持する仕事と宿駅を維持する仕事は、同じ地域の人口と資源を必要とする。宿場の繁栄は、その家並みの外へ広がる関係の上に成り立っていたのである。", "川越から牧之原の茶へ\n金谷の背後に広がる牧之原の茶園は、江戸時代の宿を取り巻いた景観が、そのまま続いたものではない。明治2年（1869）には旧幕臣による開墾が始まり、その後、川越制度の廃止で仕事を失った人足の一部も参加した。まず士族の入植があり、川越廃止後に人足も加わるという順序であって、全員が一斉に茶農家へ転じたわけではない。低地で人を渡していた働き手が、台地を耕して生産物を育てる仕事へ向かった点に、金谷周辺の大きな変化がある。茶園は、台地という自然条件だけで自動的に生まれたのではなく、開墾の労力と茶を販売する仕組みを必要とした。交通制度の変更、土地利用の転換、輸出向けの茶業の伸長が重なって、川岸の宿と台地の関係が組み替えられた。現在の茶の景観は、宿場の終わりの後に開かれた、新しい地域の仕事を物語っている。", "川岸・宿・坂・台地をつなぐ読図\n金谷の地形図では、大井川から旧宿の家並みを経て、西の台地へ上がる方向を一本の行程として見ると、立地の特徴がよく分かる。等高線の間隔が狭まる所が斜面であり、平地を進む時と坂へ取り付く時とで、人馬の負担が切り替わる。金谷坂の旧道と、現代の道路や鉄道の線形を比べることも、勾配に対する移動手段の違いを考える手掛かりとなる。ただし、現在の地図にある道のすべてが近世から同じ位置にあったわけではなく、旧道の確定には史跡や案内図を併用する。宿中心の図だけで台地上の茶園全体を説明しようとせず、必要に応じて南西側へ範囲を広げるとよい。川岸の平地、宿の市街地、坂、台地面を順に確かめることで、金谷の地形を交通の障害としてだけでなく、時代が変わると別の仕事の場を提供した条件として読み取れる。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし", "主要施設：本陣 3軒 / 脇本陣 1軒 / 旅籠 51軒"], "sights": ["金谷坂石畳", "旧東海道石畳", "牧之原茶園"], "timeline": [{"year": "近世初期", "event": "金谷宿が整備される"}, {"year": "1843", "event": "本陣・旅籠を備える宿場として記録"}, {"year": "明治初期", "event": "旧幕臣らが牧之原の茶園開墾に従事"}, {"year": "近代", "event": "茶業の町として性格を強める"}]}, "25": {"subtitle": "峠を越える身体を支えた、小さな宿場", "summary": ["峠道へ切り替わる場所\n日坂宿は、小夜の中山峠の西側に置かれた東海道25番目の宿である。東へ向かう旧道は、家並みの続く区間から沓掛の急坂へ入り、峠へ登っていく。金谷から西へ進む旅人にとっては難所を下り終えた場所であり、反対方向の旅人にとっては登りに備える場所であった。宿を通る人々は、同じ坂を上る場合と下る場合で異なる疲労を抱え、休息や食事を必要とした。日坂の前後では平坦な道が長く続くわけではなく、山地を越える区間と集落のある区間が短い距離で切り替わる。その境目に旅籠、問屋場、本陣が集まったことが、宿の性格を特徴付けた。峠道の通行を支えるには、泊まる部屋だけでなく、次の区間へ荷を運ぶ人馬と食料を用意する仕事が必要となる。日坂は、小さな町が難路の前後の需要を引き受けた宿であった。", "名所の記憶と歩く旅人の商い\n小夜の中山を越える通行の歴史は、江戸幕府の宿駅制度より古い。西行の歌に結び付く歌枕として知られ、夜泣き石や久延寺の伝説も、旅人の記憶のなかで峠を特別な場所にしてきた。子育て飴という名物はその伝説と結び付き、道中で語られる物語と土地の商売をつないだ。一方、日坂の家々ではわらび餅や足の痛みに用いる薬が売られていたと、大田南畝の『改元紀行』を引く市の解説は伝える。薬には足豆散、足癒散などの名があり、歩く身体の不調が具体的な商売の対象になっていた。名高い風景を訪れる楽しみと、空腹や足の疲労に応える日用品の需要が、同じ街道上に重なっていたのである。休息は一晩の宿泊に限らず、短い立ち寄りでも生じる。日坂の家並みは、通り過ぎる人を迎える店先の連続としても働いていた。", "小さな町に集中した輸送の仕事\n天保14年（1843）の記録によれば、日坂には家数168軒、人口750人、旅籠33軒があり、県内の宿場でも小規模な部類に入った。本陣は片岡家が代々務めた扇屋で、御用の通行者を受け入れた。問屋場では人馬の継立、御用の宿泊手配、書状や荷物の送り継ぎが行われた。山越えの区間で人馬を動かすには、旅人本人だけでなく、輸送を担う人々の働きが欠かせない。宿は旅人が一晩泊まる町であると同時に、荷と労働力を次の区間へ渡す町でもあった。家数が少ないことは、そのまま交通上の役割が軽いことを意味しない。街道の運行を維持する役目は、町の規模にかかわらず引き受けなければならなかった。旅籠の接客と問屋場の手配が並行して行われることで、日坂は峠の東西の交通をつなぐ拠点として機能したのである。", "旅籠ごとに異なる客と空間\n現存する川坂屋と萬屋には、異なる客層を迎えた旅籠の姿が残る。川坂屋は精巧な木組みや格子を備え、武士や公家などを迎えた格式の高い旅籠であった。これに対して萬屋は庶民を主な客とし、一階に店と帳場、二階に宿泊用の座敷を置く。萬屋の間口は約8.2メートルで、限られた街道正面の幅に接客と宿泊を組み合わせていた。昼は障子、夜は板戸で表を閉じる造りも、店先を開く商売と住まいの機能が同居した姿を伝える。川坂屋には茶室もあり、掛川城とのつながりを持つ建物が移されたとされる。旅人の身分や求める応対が違えば、部屋の構成や建物に求める格式も変わった。同じ宿内にある二つの旅籠は、宿泊を一様な商品として提供していたのではなく、それぞれの客に応じた空間を持っていたのである。", "大火後の再建と近代の仕事\n嘉永5年（1852）の日坂の大火では本陣も焼失した。萬屋の土間下からは焼土が確認され、現存建物は嘉永から安政年間にかけて再建されたものと考えられている。木造家屋が街道沿いに集まる町は、客を迎えるのに便利である一方、火が隣家へ広がる条件も抱えていた。残された秋葉常夜灯は、火伏せの神への信仰が町の暮らしに根付いていたことを伝える。明治期には旅籠と問屋の仕事も変化し、川坂屋は明治3年（1870）に旅籠営業を終えた。その後も要人の宿泊に使われたとされ、建物の役割は一度には消えなかった。また最後の問屋役を務めた伊藤文七の藤文は、明治4年の郵便制度発足時に郵便局となったと伝えられる。街道の通信と輸送を扱ってきた場所が、新しい通信制度を受け入れる場へ転じたのである。", "地形と地割を重ねて読む\n地図では峠への旧道、宿内を通る道、現在の国道を区別し、家並みが終わって坂道へ切り替わる地点を探したい。日坂には街道に面して細長く延びる短冊状の屋敷地が残ると、市の保存活用資料は指摘する。本陣跡、問屋場跡、川坂屋、萬屋を配置すると、宿の公的な仕事と商売が集まった区間が見える。さらに建物の間口と奥行きを古い絵図や調査図で比べれば、通りに面する土地がどのように利用されたかを検討できる。峠と宿を同時に収める広域図と、家屋や地割を読む拡大図を組み合わせると、移動の負担と町の構造がつながる。現在、藤文の建物を生かす取り組みも進められており、保存の対象は個々の古建築にとどまらない。日坂の町並みは、峠下の道筋、細長い土地、仕事の異なる建物が組み合わさった歴史的空間として読むことができる。"], "stats": ["宿場規模：人口 750人 / 家数 168軒", "主要施設：旅籠 33軒"], "sights": ["川坂屋", "萬屋", "小夜の中山"], "timeline": [{"year": "近世初期", "event": "日坂宿が整備される"}, {"year": "1843", "event": "家数168軒・人口750人の小宿として記録"}, {"year": "江戸後期", "event": "峠越えを支える宿場として機能"}, {"year": "近代", "event": "問屋から郵便取扱へ機能転換"}]}, "26": {"subtitle": "城下町・宿場町・産地の商業が重なる結節点", "summary": ["城と川と街道が接する\n掛川宿は、掛川城の南側を通る旧東海道に沿った26番目の宿である。城のある丘陵と逆川の流れる低地が近接し、その間に政治と商業の空間が組み合わされた。街道の旅人には人馬を替え、休泊する場所であったが、地域の住民には領主の政治、武家の暮らし、商工業の仕事が集まる中心でもあった。城には藩の政務や儀礼を行う御殿があり、町には領主や家臣の生活を支える日用品や加工品への需要が生まれた。そこへ東西を往来する旅人の需要が加わったため、町の働きは宿泊業だけに限られなかった。高い所の城と、川や橋に接する町人地は異なる土地利用でありながら、一つの都市を形づくった。掛川では地形を軍事的に利用する領主と、道に面して営業する人々の双方が町の配置に関わっていたのである。", "宿駅より前の城下の形成\n掛川の城と町の歴史は、慶長6年（1601）の宿駅整備に先立つ。城は戦国期に今川氏の家臣朝比奈氏の拠点となり、徳川家康の支配を経て、天正18年（1590）に山内一豊が入った。一豊は城を改修し、城下町を整えた。領主が替わるたびに、東西交通を押さえる城の役割と、軍事・政治を支える町の働きが重ねられていった。近世の宿駅は、このように人と仕事がすでに集まっていた場所へ組み込まれたのである。掛川を通る道と城下町は互いに無関係に生まれたのではなく、街道の重要性が城の位置を支え、城の需要が町の商業を育てる関係にあった。宿場の機能はその関係に公的な輸送の役目を加えた。参勤交代などで通過する人々と、藩の用務で町へ来る人々が同じ通りを利用し、東海道の一駅と領内の中心という二つの性格が定着した。", "通過交通を町全体で受け入れる\n天保14年（1843）には家数960軒、人口3443人、本陣2軒、旅籠30軒が記録されている。旅籠の数だけを見れば宿泊業の町に見えるが、総家数との比較は、そのほかの仕事や暮らしが大きな比重を占めたことを教える。問屋場は人馬や御用の宿泊を手配し、宿の東西の入口には番所が置かれた。また朝鮮通信使の来訪時には、天然寺や円満寺も宿所に用いられた。大規模な通行を受け入れる能力は、本陣1軒の広さではなく、寺院を含む町の空間を動員することによって成り立っていたのである。城下の秩序を保つ仕組みと、旅人を迎える機能が同居していた点も見逃せない。人や荷物を町へ導く入口は、商業上の入口であると同時に、誰がどこへ進むかを確認する場所でもあった。", "葛布が結ぶ町と周囲の生産\n掛川の特産である葛布は、宿泊以外の仕事が町を支えたことをよく示す。山野の葛の繊維から作る布で、江戸時代には裃や合羽などに用いられた。原料を採る場所、糸や布を作る仕事、品物を集める問屋、購入する人々が結ばれ、街道は地域産業の販路にもなった。葛布問屋「松屋」を営んだ松本家は掛川藩の御用達を務め、近代には竹の丸に住宅を構えた。竹の丸はもともと城の守りに関わる場所で、重臣の屋敷地であった。そこが商人の住まいへ変わったことは、旧武家地の利用と商業の成長を結び付ける事例である。藩との取引と街道を往来する人々への商売は、同じ町の経済に重なっていた。産品を売買する問屋と、人馬を継ぎ立てる問屋場は役割が違うが、いずれも生産地や隣の宿と町をつなぐ仲介の仕事であった。", "近代の町に使い継がれた城\n明治以降、城の役割と交通の仕組みが変わると、都市空間も組み替えられた。城内にあった蕗の門は明治5年（1872）に円満寺へ移され、城の建物が寺院の入口として使い継がれた。竹の丸のような旧武家地も新しい所有者と用途を得た一方、城の堀や街路の形は市街地のなかへ残った。市の歴史的風致維持向上計画は、地震や戦火による建て直しに加え、駅前や駅北の区画整理で町並みが変化したことを示している。駅を中心とする道と街区が整うにつれ、旧東海道に沿った町は現代の中心市街地の一部に組み込まれた。連雀、紺屋、研屋などの地名は、過去の商業や仕事の空間を今に伝える。平成6年（1994）には天守が復元され、かつて政治と軍事の中心だった城が、町の歴史を共有する施設として新たな役割を持つようになった。", "城下・宿場・地域の道を重ねる\n掛川の地図では、城の南側の旧東海道を追い、本陣・問屋場と城への入口を配置すると、城下町と宿場町の重なりが見える。次に逆川と橋を示し、川が街区を隔てるところと、渡るために人が集まるところを確かめたい。さらに東西の幹線に、南北方向の道を加える。掛川は東海道と秋葉道・塩の道が交わる場所でもあり、通過する人の流れと周辺地域から集まる流れが接続した。城の範囲を示した絵図と現在の地図を比べると、竹の丸や寺院に移された門などの位置関係も理解しやすくなる。旧道だけを細く囲むのではなく、城、川、駅、南北の分岐を収める範囲が適している。日坂と並べれば、同じ東海道でも、山越えの移動を支える小さな宿と、政治・商業・輸送が重なる町とでは、宿場の規模を生み出す条件が違うことが鮮明になる。"], "stats": ["宿場規模：人口 3443人 / 家数 960軒", "主要施設：本陣 2軒 / 旅籠 30軒"], "sights": ["掛川城", "天然寺", "葛布の里・葛布資料"], "timeline": [{"year": "近世初期", "event": "掛川宿が整備される"}, {"year": "江戸時代", "event": "城下町と宿場町が重なって発展"}, {"year": "1843", "event": "家数960軒・人口3443人の大宿として記録"}, {"year": "近代", "event": "旧街道と城下の歴史を観光資源化"}]}, "27": {"subtitle": "小さな町を支えた高い宿泊機能と、周辺農村の仕事", "summary": ["川がつくった平野の中継点\n袋井宿は東海道五十三次の27番目で、宿の順番では江戸からも京都からも中央に当たる。よく知られる「どまん中」は宿数による位置であり、両都市からの距離が等しいという意味ではない。太田川や原野谷川がつくった平野に位置し、旧宿筋は現在の袋井駅より北側を東西に延びる。市の文化財保存活用地域計画は、川沿いの自然堤防が集落と往来の場所となり、東海道や秋葉街道もそうした微高地を利用したことを指摘する。平野は一様に平らなのではなく、わずかな高低差が道や家の配置に関わった。袋井は目立つ峠や関所を抱えた宿ではなかったが、掛川と見付の間で人馬を替え、荷物を引き継ぐ拠点を必要とする幹線に位置した。周囲の農地と集落が広がるなかに、通過する旅人の需要が集まる短い町並みがつくられたのである。", "道が先にあり、宿駅が整えられる\n袋井の宿駅としての開設について、市立図書館の解説と文化財資料は元和2年（1616）を挙げる。市の資料には同年の宿場開設の達が取り上げられている。一方、東海道全体の伝馬制度が整えられた慶長6年（1601）を起点とする説明もあり、道沿いの集落の始まりと公的な宿駅の整備には異なる時間がある。見付と掛川を結ぶ往来が先行し、その途中に送り継ぎの拠点が加わることで、道路の運営網が整ったと理解できる。人馬が一度に受け持つ輸送区間は、旅人が1日に歩く距離とは同じではない。荷物を背負う人足や馬は、次の宿へ届けた後の帰りや翌日の仕事も抱えていた。袋井の存在は、長距離の旅を支えるために、区間ごとの労働と手配を分担する仕組みが必要だったことを示す。小さな宿でも、幹線の運行を連続させる役割を持っていたのである。", "家数と旅籠数の組み合わせ\n天保14年（1843）の袋井宿には、家数195軒、人口843人、本陣3軒、旅籠50軒が記録されている。宿内の町並みは東西約570メートルで、県内では小規模であった。しかし、家数に占める宿泊施設の割合は高い。大きな城下町の一部が宿駅を担った掛川とは異なり、袋井では休泊と輸送にかかわる働きが町の性格を強くしていたと考えられる。人口が少ないことから、旅人の往来まで少なかったと判断することはできないのである。本町の問屋場では宿役人が交代で仕事を担い、荷物を送り継ぐための人馬を手配した。宿泊者の増加は売上につながり得るが、公用輸送の要求が増えれば、労働や維持費の負担も重くなる。宿場の繁栄を論じるには、通行量、宿泊の収入、継立の費用を別々に考える必要がある。", "宿の外へ続く交通の仕事\n袋井からは、北へ秋葉山への参詣や物流の道が延び、南へは横須賀方面を結ぶ道が通じた。東西の東海道を移動する人々だけでなく、南北へ向かう参詣者や近隣の住民も町と関わった。秋葉街道沿いに残る常夜灯は、信仰と往来が地域に根付いたことを伝えている。さらに市内の北原川村には、天保14年の「往還並木書上帳」が残り、松384本と苗木560本が数えられている。枯れ木を調べて報告し、植え替えや伐採に許可を得るなど、街道の景観は管理の仕事によって維持された。旅人が見た並木は自然に任せた林ではなく、沿道の村々が手を加え続ける交通施設でもあった。宿内の継立と宿間の道の維持は、異なる場所の労働がつながって成り立った。袋井の小さな家並みの外側には、往来を支える地域の広がりがあった。", "発掘から現れた被災と再建\n袋井の三つの本陣の建物は失われたが、東本陣跡では地面の下から町の変化が明らかになった。平成3、4年の発掘調査で、建物を支える礎石や屋根の雨水を受ける溝とともに、重なる焼土層が見つかった。さらに地震時の液状化による噴砂が確認され、その上を覆う焼土と出土品の年代から、安政東海地震に伴う火災との関係が指摘されている。地面には建物の配置だけでなく、揺れと火の順序も残されていたのである。焼土層の重なりは、建物が繰り返し被災し、その跡で再建された歩みを伝える。町が営業を再開するには人々が戻り、資金、建築材、職人を集める必要があった。川がつくった平野は農業と交通に利用された一方、地震時には地盤の条件が暮らしを脅かした。東本陣跡は、文書に残る宿の規模と、復旧を重ねた土地の記録を結び付ける場所となっている。", "駅の町との位置の違い\n近代になると、袋井宿の南側に別の交通拠点が生まれた。明治22年（1889）に開業した袋井駅は当時の笠西村にあり、旧宿場を中心とする袋井町とは行政上も別の地域だった。市立図書館は、旧宿場の歴史を誇る町と、駅を持つ村との合併協議が難航し、昭和3年（1928）に合併した経緯を紹介している。交通の中心が移ることは、商店の立地だけでなく、地域の意識や自治体の枠組みにも影響したのである。地図では、東西に延びる短い旧宿筋と、その南にある鉄道駅をまず分けて示したい。次に両者を結ぶ道を追えば、街道の町と駅の町が連続した市街地へ変わった過程を検討できる。袋井は、小さな宿の存在感を旅籠の数や輸送機能から読み直すとともに、新しい交通が既存の地域秩序を動かす様子を語れる宿場である。"], "stats": ["宿場規模：人口 843人 / 家数 195軒", "主要施設：本陣 3軒 / 旅籠 50軒"], "sights": ["袋井宿東本陣公園", "どまん中茶屋", "可睡斎"], "timeline": [{"year": "1616", "event": "袋井宿が開設される"}, {"year": "1843", "event": "家数195軒・人口843人・旅籠50軒を記録"}, {"year": "1854頃", "event": "安政東海地震に伴う火災の痕跡が残る"}, {"year": "近代以降", "event": "小規模ながら宿場性の高い町として継承"}]}, "28": {"subtitle": "古い地域中心が、宿駅・教育・商業の町へ姿を変える", "summary": ["台地の南端に連なる地域の中心\n見付宿は磐田原台地の南端側にあり、東海道28番目の宿として発展した。旧道は東西の町並みを通った後、西側で南へ折れ、中泉方面を経て天竜川へ向かう。この一帯には台地と斜面、低地が近接し、古代以来の政治や宗教の施設、町、交通路が異なる時期に配置されてきた。南側にある遠江国分寺跡と、さらに南の中泉は、見付とともに磐田の歴史を構成する別の中心である。市の国分寺跡整備計画は、古代の道の屈曲と国府の位置との関係を、遺跡と地形から検討している。古代の道筋には復元上の課題が残るものの、江戸時代に初めてこの地域へ人が集まったのではなかった。見付宿は、地域の中心として蓄積してきた人と施設を背景に、近世の輸送を引き受けた町である。現在の磐田駅前とは異なる場所に、その古い中心が残っている。", "中世の問屋と宿屋を伝える文書\n見付では、近世の制度より前に町が宿泊と輸送の機能を持ったことを、成瀬家文書で確かめられる。弘治3年（1557）の今川義元の文書には、見付の問屋、宿屋、屋敷などへの課税が記されている。町を通る人や物から生まれる仕事は、すでに領主の財政と結び付いていた。成瀬家は中世から近世にかけての地域の有力者で、町の輸送や宿泊に関わった家である。慶長6年（1601）の伝馬朱印状も伝わり、近世の宿駅制度が既存の仕事と担い手を組み込んでいった過程が見える。新しく道路を引いて無人の場所へ宿を造る場合とは異なり、見付では以前からの町の機能が公的な送り継ぎの仕組みへ接続した。家に伝えられた文書は、行政の命令が地域の誰に届き、どのような仕事を担わせたのかを示す。道と町の長い関係が、具体的な家の記録として残っているのである。", "天竜川の渡河と本坂通への分岐\n見付から西へ向かう交通は、天竜川の渡河を経て浜松へ続いた。宿の家並みを出た後にも川岸までの陸路があり、宿泊や人馬の手配をする町と、実際に舟を出す渡河地点は同じ場所ではなかった。水量や流路の状態に対応する渡しの仕事と、荷物をそこまで運ぶ仕事がつながって、次の宿へ至る行程が成り立った。また見付は、浜名湖の北を回る本坂通、いわゆる姫街道へ向かう道とも結び付いた。本道を西へ進めば今切渡しがあるが、北側を回る経路は湖の渡船とは異なる地形を通る。見付にはこうした複数の経路へ向かう人々が集まり、旅の行き先や通行条件が町の仕事と関係した。川を渡る予定が延びれば、泊まる場所や食事が必要となる一方、荷物と人馬の手配も組み直すことになる。大河を前にした拠点は、移動を区切ると同時に、その先の行程をつなぐ町であった。", "町の有力者と旅人相手の商業\n成瀬家の活動は輸送や宿泊だけに限られなかった。市の文化財解説は、同家が商品取引にかかわる枡座の代表者を束ねる立場にあったと考え、近代にも酒造業を営んだことを伝える。物を量り、取引を行い、人を泊める仕事が、町の有力者の活動に重なっていたのである。宿泊施設の遺構としては、旧脇本陣大三河屋の薬医門が残り、格式ある客を迎えた建物の姿を伝える。周辺地域の街道商業を示す資料には、長森の山田家が製造した長森膏薬の看板もある。あかぎれなどに用いる薬として、東海道を通る人々にも知られていたという。日用品や薬は、一晩泊まる客だけでなく、道を通過する人にも売ることができた。見付宿と周辺の地域では、近隣住民の取引と旅人への接客が重なり、休泊以外にも多様な需要が生まれていたのである。", "宿場の町が学校を建てる\n近代の見付を象徴するのが旧見付学校である。学校は明治6年（1873）に宣光寺や省光寺を仮校舎として開かれ、住民の有志による新築計画を経て、明治8年に新校舎が完成した。敷地には淡海国玉神社の神官、大久保忠利の寄進地が使われた。建築資材には横須賀城の石垣の石や伊豆石などが用いられ、学校の建設自体も地域を越えた物と技術の移動に支えられていた。寺の建物を借りる段階から専用の校舎を持つ段階へ進むには、資金だけでなく土地と資材を集める地域の力が必要だった。宿駅の仕組みが終わっても、町の人々や土地、周辺を結ぶ関係まで消えたわけではない。鉄道の拠点が中泉側に置かれた後も、見付には学校や商業の機能が残った。旧宿の通りに近い校舎は、町の社会が近代の公共施設をつくり、新しい役割を引き受けた歩みを示している。", "古い中心が並ぶ都市を読む\n見付の地図では旧宿の通り、旧見付学校、淡海国玉神社などを置き、南側の国分寺跡と中泉の磐田駅を加えると、異なる時代の中心が並ぶ姿が見える。宿内を拡大した図では東西の道と西側の屈曲を、広い図では天竜川へ至る経路と本坂通方面への分岐を確かめたい。宿の中心から渡河地点までを示すことで、川越しの拠点という説明が、川岸に家々が集中する町とは異なることも明確になる。国府の位置や古代道路については、市の整備計画に示された復元案を、遺跡の確認地点と区別して載せるとよい。近代の中泉への鉄道敷設と見付学校の建設を重ねれば、新たな交通拠点ができた後も旧宿が教育や商業の中心として残ったことがわかる。見付は一つの中心が消えて別の中心へ移るだけでなく、複数の中心が役割を変えながら共存する地域の姿を伝えている。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["旧見付学校", "旧脇本陣大三河屋の門", "府八幡宮"], "timeline": [{"year": "1557", "event": "問屋・宿屋への課税記録が見える"}, {"year": "1601", "event": "徳川政権下で伝馬朱印状が与えられる"}, {"year": "江戸時代", "event": "秋葉道・北街道との結節点として機能"}, {"year": "明治期", "event": "教育・商業の町として新たな役割を持つ"}]}, "29": {"subtitle": "台地の城と低地の街道を結び、地域の交通を集めた都市", "summary": ["台地の端に城を構えた町\n浜松宿は、三方原台地の縁に築かれた城と、その東から南に広がる町が結び付いた東海道29番目の宿である。城の主要部は起伏を利用して置かれ、東側には馬込川の流れる低地が広がる。高低差は防御に利用された一方、街道を通る人々は城下の商業地を経由した。城と宿は隣接していても、土地の使い方と必要とする広さが異なる。武家の屋敷、寺社、町人の店、旅人を迎える施設が集まったため、浜松は継立だけを行う細長い集落にとどまらなかった。城が生む食料や日用品の需要と、街道から入る客や荷物の流れが同じ都市を支えていたのである。現在の浜松城公園は近世城郭の一部分であり、天守の周囲だけがかつての城だったわけではない。町の規模を生み出した条件には、台地の地形と領主による都市経営の両方があった。", "引馬から浜松への再編\nこの都市の前史には中世の引馬がある。市の城館調査は、引馬宿と街道、天竜川の分流にあたる水路との関係を取り上げており、近世の宿駅に先立つ交通の集積が認められる。元亀元年（1570）、徳川家康は岡崎から引馬へ移り、城を拡張して浜松城とした。城の中心は旧引馬城の西側へ移り、以前の城も新しい城域に取り込まれた。さらに慶長6年（1601）に東海道の伝馬制度が整えられ、元和年間には城下の再編が進んだ。市の年表は、元和5年（1619）ごろに旧来の引馬の町が移転・廃止されたとする。ここでは道沿いの集落がそのまま大きくなっただけでなく、城の拡張と町の移転によって人々の住む場所が組み直された。浜松宿は、中世以来の通行と商業を土台にしながら、新しい政治拠点に合わせて再配置された町であった。", "水の難所に挟まれた大きな宿\n浜松の東には天竜川、西には浜名湖の今切渡しがあり、どちらも天候によって通行を左右した。川や湖の岸に宿が直接接していなくても、その手前で泊まり、次の行程を整える需要が生まれた。新居関所の通過を見込んだ旅程も、浜松での休泊と関係した。市の歴史的風致維持向上計画によると、天保期には本陣6軒、旅籠94軒があり、本陣数は東海道でも多かった。大名らの一行を受け入れる複数の施設と、多様な旅人が泊まる旅籠が併存していたのである。ただし、城下には宿泊とは別の需要も集まっていたため、この規模を川止めだけの結果とはいえない。商人、役人、職人、近隣の住民と旅人が交差することが、大きな町の仕事を成り立たせた。渡河の遅延は宿泊の需要になる一方、人馬や荷物の滞留を引き受ける負担にもなった。", "曲がる街道と町の管理\n元禄期の城下絵図には、東海道筋の三か所と本坂通の一か所に番所が描かれる。東番所は馬込橋の西側、中番所は現在の旅籠町付近、西番所は成子坂にあった。成子では東海道が折れ曲がり、番所と木戸を経て町の外へ向かった。道の屈曲は、単に地形に従った結果ではなく、人の出入りを把握する都市の仕組みに組み込まれていた。本坂通は浜名湖の北を回る交通につながり、浜松には東西の本道だけでなく別の経路へ向かう流れも入った。また同じ絵図には広い上級家臣の屋敷と、規模の小さい武家屋敷が描き分けられ、居住者の身分が土地の配分に表れている。宿場の店が並ぶ通りと武家の居住域は、役割の異なる空間でありながら連続していた。浜松の交通は、城下の境界、橋、木戸、分岐によって導かれていたのである。", "鉄道がつくった次の結節点\n明治期には交通の重心が鉄道駅へ向かう。浜松駅は明治21年（1888）に西側の区間とともに開業し、翌年に天竜川の橋が完成すると東側ともつながった。渡河を舟に頼っていた幹線の条件は、鉄道橋によって大きく変わった。さらに明治42年（1909）には中ノ町方面への軽便鉄道が開通し、その後も周辺地域との鉄道網が広がった。東西を通過する鉄道と、天竜川流域などへ向かう地域交通が接続し、浜松は交通を集める役割を新しい形で継いだ。明治45年には鉄道院浜松工場も設置され、交通そのものが町の雇用と技術の集積を生み出すようになる。宿場の制度がなくなっても、地域の中心性まで失われたわけではない。城下と宿を基盤にした都市が、駅と工場を加えて機能を組み替えたのである。", "城・宿・駅の位置を重ねる\n地図では、浜松城のある台地端、馬込川、旧東海道、浜松駅を一度に収めると、町の異なる軸が読み取れる。旧道を東から追い、馬込橋、城下の通り、成子の屈曲を結ぶと、今日の大きな道路とは別の通行の骨格が現れる。城跡の周囲では、等高線と旧城域を比べることで、斜面や低地を利用した区画を検討できる。宿内の拡大図に加え、東の天竜川、西の今切、北へ向かう本坂通を載せた広域図も有効である。浜松の休泊機能は、その広がりのなかで初めて位置付く。近世絵図に示された町の入口と、近代以降の駅前の中心を比較すれば、交通の結節点が移る過程も明瞭になる。地形を利用した城、町を貫く街道、直線的につながる鉄道の三者が、浜松の都市史を異なる空間の形として示している。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし", "主要施設：本陣 6軒 / 旅籠 94軒"], "sights": ["浜松城", "連尺・肴町周辺", "賀茂真淵記念館周辺"], "timeline": [{"year": "1619頃", "event": "引馬の町が移転・廃止され浜松の城下町が再編"}, {"year": "江戸時代", "event": "東海道屈指の大宿として発展"}, {"year": "天保期", "event": "本陣6軒・旅籠94軒を数える"}, {"year": "近代", "event": "鉄道開通などで都市構造が変化"}]}, "30": {"subtitle": "湖と海に挟まれ、陸の道を渡船へ引き継ぐ町", "summary": ["陸路が水路へ切り替わる\n舞坂宿は浜名湖の南東側にあり、東海道を歩いてきた旅人が今切渡しに乗り換える東岸の拠点であった。北側に湖、南側に遠州灘が広がり、陸地は東西に細長く延びる。東から続く家並みの先に船着場が置かれ、道と水面が直接接続した。ここでは距離を歩くだけでは次の宿へ進めず、人や荷物を舟に積み替える工程が加わる。そのため渡船場は通行人が通り抜けるだけの場所ではなく、出航を待ち、乗船の手配をし、荷を扱う場所でもあった。舟を待つ時間の発生は食事や休息への需要と結び付き、湖岸にあることが町の働きを特徴付けた。同時に舞坂は漁業の町でもあり、水辺は街道交通の障害であるだけでなく、暮らしを支える資源をもたらした。陸路と水路、宿場と漁村という二つの組み合わせが、この町の成り立ちを理解する中心となる。", "水辺で暮らすことの利点と危うさ\n舞坂の歴史では、海と湖の接点に住む利点と、災害にさらされる条件が切り離せない。市の防災資料には明応7年（1498）、慶長10年（1605）、宝永4年（1707）、安政元年（1854）などの地震や津波の被害が記録される。岐佐神社も、明応地震の後に現在地へ移ったと伝えられている。町と水際の関係は一度決まって不変だったわけではなく、災害、復旧、港や岸の整備のなかで組み替えられた。一方で外海と湖内では漁場の性質が違い、その両方を利用できることは水産業の強みであった。現在も遠州灘のシラスなどの漁業と、浜名湖のノリやカキの養殖が並存する。今日の品目をそのまま江戸時代へ遡らせることはできないが、海と湖の双方に向く町の立地は続いている。宿場の仕事だけで住民の生活を説明できない理由がここにある。", "三つの船着場と乗り換えの空間\n舞坂には北雁木、本雁木、渡荷場という三つの船着場があった。雁木とは一般に水際へ下りる石段を指すが、現在の北雁木は斜路状であり、その形を最初からの姿と断定することはできない。市の解説によれば、北雁木は寛文元年（1661）に完成し、施工には野口甚五郎が関わった。水際に石を組み、人と荷を陸から舟へ移せるように整える工事が、街道の運行を支えていたのである。道路の延長だけでは東海道はつながらず、舟が着き、客が乗り降りする設備も必要であった。複数の船着場があることは、宿の西端が単なる行き止まりではなく、乗り換えのための複合した空間だったことを示す。町の通り、宿泊施設、水際の作業場所をつなぐ短い区間に、陸上輸送と水上輸送の接点が集まっていた。北雁木は、その接続を現地で確認できる遺構である。", "対岸との関係を決めた渡船の権利\n舞坂と新居は一つの渡しを共有したが、その経営上の立場は対称ではなかった。湖西市の文化財資料によると、今切渡船の運営権は新居側が持ち、舞坂側が参加を願い出ても認められなかった。湖の両岸に町があるという地理的な条件だけでは、渡船の収入が両方へ同じように配分されるわけではないのである。舞坂には休泊と陸上の継立の仕事があり、水産業の基盤もあったが、渡船そのものを営む権利は別に管理された。宿駅には公用の人馬を供給する役目が課され、往来の増加がすべて純粋な収益になるわけでもなかった。権利の所在は二つの宿の経済を分ける重要な要素である。ただし舞坂の財政や住民の暮らしは、旅籠の営業、人馬の負担、災害、漁業なども関わるため、一つの権利の有無だけで盛衰を説明することはできない。", "脇本陣に残る接客と用途の変化\n舞坂の宿泊機能を具体的に伝えるのが、旧脇本陣茗荷屋である。天保9年（1838）に建てられた建物のうち、上段の間を備えた書院棟が残り、復元整備によって公開されている。格式のある客を迎える空間は、舟を利用する旅人の休泊を支えた町のもう一つの顔を示す。渡船場の作業と、座敷での接客は異なる仕事であっても、同じ行程の前後に必要とされた。大正期にはこの建物が役場として使われた写真も残る。宿場としての制度が終わった後、かつて人を迎えた建物が町の公共的な仕事を担ったのである。さらに地域の経済は漁業や水産加工を含む水辺の仕事へ続いており、街道の舟が姿を消したことが、そのまま水との関係の消滅を意味したわけではない。脇本陣の保存と漁港の活動は、同じ町に重なる異なる時代の姿である。", "旧道から湖岸へ向かう線を読む\n地図では東の松並木から旧宿筋をたどり、脇本陣と北雁木を置くと、東西の陸路が湖岸へ到達する流れが見える。次に対岸の新居を入れ、湖上を結ぶ区間を加えると、二つの宿が一組の交通施設として働いたことを理解できる。宿内を詳しく見る図と、今切口や遠州灘まで含める広域図を組み合わせると効果的である。現在の橋、鉄道、幹線道路は、近世の渡船とは異なる位置と方式で両岸を結ぶため、それぞれ別の線として示したい。湖岸についても現代の護岸を江戸時代の水際と同一視せず、古い絵図と照合する必要がある。北雁木の小さな遺構から湖全体へ視野を広げると、舟の運航を支えた水面と、宿・漁港・海岸の関係が現れる。舞坂は道の連続を、陸だけでは説明できないことを教える宿である。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["旧脇本陣茗荷屋", "北雁木", "岐佐神社"], "timeline": [{"year": "近世初期", "event": "今切渡船への接続宿として整備"}, {"year": "1498・1707・1854", "event": "地震・津波被害が記録される"}, {"year": "1838", "event": "脇本陣茗荷屋が建てられる"}, {"year": "近代以降", "event": "宿・漁村・渡船場の歴史を伝える町となる"}]}, "31": {"subtitle": "関所・渡船・宿泊が一体となり、災害で場所を替えた町", "summary": ["通行をつなぎ、通行を改める\n新居宿は今切渡船の西岸にあり、東海道31番目の宿として人馬を継ぎ立てるとともに、関所を通過する旅人を受け入れた。渡船場と、舟や人馬を手配する施設が関所の構内に置かれたことは、この場所の大きな特徴である。水上交通の乗り換えと通行の検査が、きわめて近い空間で行われた。宿は移動を支える町、関所は通行を取り調べる施設であり、役割は異なるが、旅人の行程のなかでは連続していた。新居では江戸から出る女性だけでなく、江戸へ向かう女性にも手形が必要とされ、通行の準備に不備があれば先へ進めなかった。舟の運航に加えて関所の手続きにも時間を要するため、ここは単に岸から岸へ渡るための町ではなかった。制度による移動の管理が、休泊や手配の仕事と密接に結び付いた宿なのである。", "二度の移転と町の造り直し\n現在見られる関所と旧宿は、最初からこの位置にあったわけではない。関所は元禄12年（1699）の暴風雨を受けて移り、宝永4年（1707）の地震津波で再び大きな被害を受けたため、翌5年に現在地へ移転した。新しい町では街路と屋敷地が整えられ、寺社も周縁へ配置された。関所に近い泉町には旅籠が集まり、道は枡形を経て中町、西町へつながった。復旧は建物を同じ場所に建て直す作業ではなく、交通施設と生活の場をまとめて組み直す事業だったのである。湖西市の保存活用計画は、移転工事に吉田藩が関わり、家屋の再建には資金の貸付も行われたことを示す。町を支える人々がばらばらに移住するのでなく、宿と渡船を引き続き機能させる配置をつくる必要があった。現在の旧宿の形には、その再建事業の性格が刻まれている。", "渡船の仕事と旅籠の商い\n新居側は今切渡船の運営権を持ち、町には船守や船大工など、水上輸送に直接かかわる人々がいた。宿泊と陸上の継立に加え、舟を動かし、維持する仕事が町の生業に組み込まれていたのである。関所から続く道沿いには二十数軒の旅籠が並び、その1軒が紀伊国屋であった。紀州出身者が茶屋を始めたという伝承を持ち、元禄16年（1703）には紀州藩の御用宿となった。特定の藩との関係は、往来のたびに客を迎える継続的な商売の基盤となる。紀伊国屋は江戸時代だけで役割を終えず、戦後まで長く営業を続けた。現存建物は明治初めの再建であり、宿場の記憶を持つ建物のなかにも近代の時間が含まれる。渡船に関する特権、藩との取引、一般の旅人への接客が重なり、新居の町には異なる種類の交通収入が流れ込んだ。", "関所の廃止と残された建物\n新居関所の面番所は、嘉永7年（1854）の地震で倒壊した後、安政年間に建て替えられた建物である。したがって現在の関所は、宝永の移転時の建物がそのまま残ったものではない。女性の取り調べを担当する改女の家族が暮らした長屋もあり、検査の仕事は役人の勤務と家族の生活によって支えられていた。明治2年（1869）に関所が廃止されると、面番所は学校や役場へ用途を変えて残された。さらに伝馬制度がなくなり、明治6年には渡船が方向別に新居と舞坂で分担され、明治14年には浜名橋が開通した。人の移動を必ず舟と関所へ集めていた条件が解かれたのである。関所建物が保存されたことと、関所としての機能が続いたことは別である。新居の歴史には、交通の制度が失われる一方、建物が町の施設として使い継がれた過程がある。", "鉄道とともに変わった客の姿\n近代の新居では、宿泊や飲食の仕事も客層を変えながら続いた。その変化を伝える小松楼は、明治34年（1901）に芸妓置屋と小料理店として始まり、大正期に現在地へ移った。明治の宿駅廃止から直ちに町の接客業がなくなったわけではない。大正4年（1915）の新居町駅開業や第一次世界大戦期の好況とともに、来客は漁業にかかわる人々から、静岡・名古屋などの商人や官吏、養鰻業者にも広がったと市の解説は伝える。昭和初期には置屋が11軒あった。旧東海道を徒歩で通る人とは別の、鉄道を利用し地域産業の取引や会合で訪れる人々が町へ入ったのである。小松楼はその後、旅館や住宅にも使われ、近年は建物の保存と公開へ進んだ。新居の接客の歴史は、江戸の旅籠と近代の料理店や旅館をつなぐ長い変化として捉えられる。", "移転後の宿と失われた水際を読む\n地図では関所、紀伊国屋、小松楼と旧道を結び、さらに関所の東側にあった渡船場を加えると、町の機能の集中がわかる。関所から西へ進む道の屈曲や街区の並びは、移転後に整えられた町を読む手がかりとなる。現在、関所の東側には陸地が広がるが、近世にはそこが舟の着く水際であった。渡船場の護岸は復元されており、当時の絵図と重ねることで、陸地が増えた後の景観との違いを示せる。江戸初期の位置、元禄の移転先、宝永の移転先を区別した図も、災害と交通の関係を説明するのに有効である。また新居町駅と浜名橋への経路を加えると、町の入口が舟の着く場所から鉄道や道路へ分かれた変化が見える。新居の立地は、水際の一地点に固定された条件ではなく、災害と制度、交通技術に応じて作り替えられたものである。"], "stats": ["宿場規模：本文に明示的な人口・家数の記載なし"], "sights": ["新居関所", "紀伊国屋資料館", "小松楼まちづくり交流館"], "timeline": [{"year": "近世初期", "event": "関所・渡船・宿場が一体で整備"}, {"year": "1699", "event": "暴風雨被害で関所が移る"}, {"year": "1707〜1708", "event": "地震津波被害を経て現在地へ移転"}, {"year": "近代以降", "event": "関所建物や宿場町の保存が進む"}]}, "32": {"subtitle": "海辺から台地上へ移り、道と町の関係を組み直した宿", "summary": ["坂下と坂上に残る二つの場所\n白須賀宿は東海道32番目、遠江国の西端に位置する宿である。南には遠州灘が広がり、海岸の低地から台地へ上る潮見坂が、町の歴史を二つの場所に分けている。宿はかつて坂下の現在の元町付近にあり、江戸時代の途中で坂上へ移った。したがって白須賀の立地は、現在の旧宿の位置だけでは説明しきれない。海に近い低地は沿岸の往来や漁業と接しやすい一方、津波の影響を受けやすかった。台地上への移転はその危険を避ける方向であり、旅人にとっては坂道を経て宿へ出入りする配置となった。安全な居住地を選ぶことと、移動の負担を小さくすることは、常に同じ方向を向くわけではない。白須賀では災害への対応によって町の場所が変わり、それに合わせて東海道の通行と暮らしの結び付きも組み直されたのである。", "既存の往来と宝永の移転\n白須賀は慶長6年（1601）に近世の宿場として整えられた。周辺には室町時代末から江戸時代前期の長谷元屋敷遺跡があり、宿駅制度に先立つ地域の活動を考える材料もある。ただし、この遺跡の存在だけで後世の本陣や問屋場の位置まで決めることはできない。町の立地を大きく変えたのは、宝永4年（1707）の地震津波である。坂下の宿は家屋の倒壊や流失の被害を受け、翌5年（1708）に約1キロメートル離れた坂上へ移された。市の解説は、津波を避けることに加え、新居宿の移転によって宿間が短くなったことにも触れる。隣の宿の位置が変われば、白須賀が受け持つ輸送区間にも影響した。移転には地域の防災だけでなく、宿駅網のなかで距離と継立を調整する事情も重なっていたのである。", "長い家並みと加宿を含む規模\n天保14年（1843）の白須賀は、町並みが十四町十九間、約1.5キロメートルに及んだ。人口2704人、家数613軒という数字には、宿の役割を分担した加宿の境宿も含まれる。本陣1軒、脇本陣1軒、旅籠27軒があり、長い道筋に休泊と日常の生活が重なっていた。家数と旅籠数を比べると、住民の大半を旅籠の経営者として捉えることはできない。宿場という行政上・交通上のまとまりのなかには、宿泊以外の仕事をする家々も多数あったのである。本陣は大村庄左衛門家が務め、身分の高い通行者を迎える中心となった。公的な宿泊を引き受ける家と、食事や日用品を提供する家、農漁業を営む家が、一本の街道の周辺で暮らしていた。白須賀は本陣だけで完結する施設ではなく、複数の集落と生業を含む地域社会であった。", "農漁業と火災への備え\n白須賀の人々は、畑作、漁業、旅籠の営業などを組み合わせて生活していたと市の資料は説明する。宿が台地上へ移っても、海岸の漁場や周辺の耕地との関係までなくなったわけではない。街道を通る人から得る収入と、土地や海から生産物を得る仕事が併存したことは、通行量だけで宿の暮らしを測れない理由になる。移転後の町では、津波とは別に火災への備えも必要だった。家々の間に植えられたマキの火防樹は、連なる木造家屋への延焼を抑えるための工夫である。海から高い場所へ上がれば災害の問題がすべて解消するわけではなく、密集する町に特有の危険への対策が続いた。また十王堂は宿の移転に伴って移されたと伝わる。住居と仕事場だけでなく、信仰の場も伴って移ることで、人々は新しい場所に町の生活を引き継いだ。", "街道の町に育った学問のつながり\n白須賀の地域社会は、交通の実務と日々の生産だけで成り立っていたのではない。国学者の夏目甕麿と、その子の加納諸平を生んだ町でもある。安永2年（1773）生まれの甕麿は、遠江の内山真龍に学び、さらに伊勢松阪の本居宣長の門に入った。息子の諸平は本居大平に学び、紀州とのつながりを深めた。2人の活動からは、遠江の一宿場が、地域内の学問の輪と、伊勢や紀州へ広がる師弟関係の双方に結ばれていたことがわかる。街道は人や商品の移動を可能にするだけでなく、書物、消息、学びの機会を運ぶ経路でもあった。もちろん学問の活動が街道だけから生まれたとはいえず、個人の関心と家や地域の支えが必要である。それでも宿場の歴史にこうした人物を置くと、白須賀を通過する旅人の舞台としてだけでなく、外の世界と関係を持つ住民の町として捉えられる。", "移転前後を一枚の地図に置く\n地図では、坂上の旧宿筋、坂下の元町、潮見坂、海岸線を一枚に収めることが最も重要である。旧宿だけを大きく拡大すると、移転の理由となった高低差と海との距離が見えにくくなる。等高線や陰影を使い、移転前後の位置を別の印で示せば、台地上へ上る意味が直感的に理解できる。宿内では本陣跡、火防樹、寺社、境宿へ続く道を配置し、約1.5キロメートルの家並みがどの範囲に当たるかを確認したい。また新居の移転先も入れた広域図を用意すると、一つの町の移転が隣の宿との距離を変えることが見える。現在の道路や鉄道の通り方を加えれば、近世の台地上の宿筋が現代の幹線とは別の位置に残ったこともわかる。白須賀は、道が町を育てる過程と、町の移転に合わせて道の利用が組み替わる過程を同時に示す宿である。"], "stats": ["宿場規模：人口 2704人 / 家数 613軒", "主要施設：本陣 1軒 / 脇本陣 1軒 / 旅籠 27軒"], "sights": ["潮見坂", "白須賀宿歴史拠点施設「おんやど白須賀」", "境宿・加宿ゆかりの地"], "timeline": [{"year": "近世初期", "event": "海辺の坂下宿として整備"}, {"year": "1707", "event": "宝永地震津波で大被害"}, {"year": "1708", "event": "台地上の現在地へ移転"}, {"year": "1843", "event": "人口2704人・家数613軒の宿場として記録"}]}};
+
+const ROOT='https://cyberjapandata.gsi.go.jp/xyz/';
+const GSI_INFO='https://maps.gsi.go.jp/development/ichiran.html';
+const PALE={key:'pale',label:'淡色地図',url:ROOT+'pale/{z}/{x}/{y}.png',maxZoom:18,type:'raster'};
+const LAYERS={
+ seamlessphoto:{label:'空中写真',url:ROOT+'seamlessphoto/{z}/{x}/{y}.jpg',maxZoom:18,type:'raster',alpha:1,source:'全国最新写真（シームレス）',info:'場所ごとに撮影年月が異なります。',legend:GSI_INFO},
+ std:{label:'地形図',url:ROOT+'std/{z}/{x}/{y}.png',maxZoom:18,type:'raster',alpha:1,source:'標準地図',info:'国土地理院「標準地図」を淡色地図の上に重ねます。',legend:GSI_INFO},
+ lcm25k:{label:'土地条件図',url:ROOT+'lcm25k/{z}/{x}/{y}.png',maxZoom:16,minZoom:14,type:'raster',alpha:.88,source:'土地条件図（初期整備版）',info:'土地条件図（初期整備版）。未整備区域は淡色地図だけが表示されます。',legend:'https://maps.gsi.go.jp/development/ichiran.html'},
+ lcmfc2:{label:'治水地形分類図',url:ROOT+'lcmfc2/{z}/{x}/{y}.png',maxZoom:16,minZoom:11,type:'raster',alpha:.9,source:'治水地形分類図',info:'一級河川沿いを中心とした整備範囲で表示されます。',legend:'https://maps.gsi.go.jp/development/ichiran.html'},
+ experimental_landformclassification1:{label:'地形分類（自然地形）',url:ROOT+'experimental_landformclassification1/{z}/{x}/{y}.geojson',maxZoom:16,minZoom:5,type:'geojson',alpha:.75,source:'地形分類（自然地形）',info:'地理院のGeoJSONデータを簡易配色で描画。分類情報自体は国土地理院のデータです。',legend:'https://www.gsi.go.jp/bousaichiri/bousaichiri41017.html'},
+ geology:{label:'地質図',url:'https://gbank.gsj.jp/seamless/v2/api/1.3.1/tiles/{z}/{y}/{x}.png',maxZoom:13,minZoom:3,type:'raster',alpha:.86,errorOnFailure:true,source:'産総研「20万分の1日本シームレス地質図V2」',info:'産総研地質調査総合センター「20万分の1日本シームレス地質図V2」を表示します。ZL13までの配信データを拡大表示するため、宿場付近の微地形や詳細な地質境界を示すものではありません。',legend:'https://gbank.gsj.jp/seamless/legend.html'},
+ vegetation:{label:'植生図',url:'https://map.ecoris.info/tiles/vege67/{z}/{x}/{y}.png',maxZoom:15,minZoom:5,type:'raster',alpha:.84,errorOnFailure:true,source:'エコリス地図タイル「第6～7回植生図」（環境省の調査結果を使用）',info:'エコリス公開「第6～7回植生図」のラスタタイルを重ねます。ZL15までのデータです。利用時は出典を記載し、無断複製頒布を避けてください。',legend:'https://map.ecoris.info/vege67.html'},
+ historical:{label:'旧版地形図',type:'historical',source:'今昔マップ on the web（関東／浜松・豊橋）',info:'三島宿～府中宿は関東編、見付宿～白須賀宿は浜松・豊橋編を表示します。丸子宿～袋井宿は今昔マップの両データセットの対象外として扱い、静岡県GISへのリンクを用意しています。',legend:'https://ktgis.net/kjmapw/tilemapservice.html'},
+ hazard:{label:'ハザードマップ',type:'hazard',source:'重ねるハザードマップ（公開リスク情報）',info:'国土交通省・国土地理院「重ねるハザードマップ」の公開タイル。表示中の災害種類を選択できます。',legend:'https://disaportal.gsi.go.jp/hazardmap/copyright/opendata.html'}
+};
+const HAZARD_GROUPS={
+ tsunami:{label:'津波浸水想定',layers:[{url:'https://disaportaldata.gsi.go.jp/raster/04_tsunami_newlegend_data/{z}/{x}/{y}.png'}]},
+ flood:{label:'洪水浸水想定（最大規模）',layers:[{url:'https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/{z}/{x}/{y}.png'}]},
+ storm:{label:'高潮浸水想定',layers:[{url:'https://disaportaldata.gsi.go.jp/raster/03_hightide_l2_shinsuishin_data/{z}/{x}/{y}.png'}]},
+ sediment:{label:'土砂災害',layers:[
+  {url:'https://disaportaldata.gsi.go.jp/raster/05_dosekiryukeikaikuiki/{z}/{x}/{y}.png'},
+  {url:'https://disaportaldata.gsi.go.jp/raster/05_kyukeishakeikaikuiki/{z}/{x}/{y}.png'},
+  {url:'https://disaportaldata.gsi.go.jp/raster/05_jisuberikeikaikuiki/{z}/{x}/{y}.png'}]}
+};
+const HISTORICAL_DATASETS={
+ kanto:{key:'kanto',label:'関東編',folder:'kanto',periods:{'00':'1894～1915年','01':'1928～1945年','02':'1972～1982年','03':'1988～2008年'},maxZoom:15},
+ hamamatsu:{key:'hamamatsu',label:'浜松・豊橋編',folder:'hamamatsu',periods:{'2man':'1889～1890年','00':'1916～1918年','01':'1938～1950年','02':'1956～1959年','03':'1975～1988年','04':'1988～1995年','05':'1996～2010年'},maxZoom:16}
+};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]))}
+function renderInfoPanels(p){
+  const info=PLACE_INFO[p.number];
+  const a=document.getElementById('panelAText');
+  const b=document.getElementById('panelBInfo');
+  if(!info){a.innerHTML='<p>解説データは準備中です。</p>';b.innerHTML='';return}
+  a.innerHTML=(info.summary||[]).map(t=>`<p>${escapeHtml(t)}</p>`).join('');
+  const stats=(info.stats||[]).map(s=>`<li>${escapeHtml(s)}</li>`).join('');
+  const sights=(info.sights||[]).map(s=>`<li>${escapeHtml(s)}</li>`).join('');
+  const tl=(info.timeline||[]).map(x=>`<li><time>${escapeHtml(x.year)}</time><span>${escapeHtml(x.event)}</span></li>`).join('');
+  b.innerHTML=`<div class="mutedCard"><h4>概要</h4><dl class="kv"><div><dt>宿場名</dt><dd>${escapeHtml(p.number+' '+p.name)}</dd></div><div><dt>現在地</dt><dd>${escapeHtml(p.city)}</dd></div><div><dt>特徴</dt><dd>${escapeHtml(info.subtitle||'')}</dd></div></dl></div><div class="mutedCard"><h4>人口・家数・施設</h4><ul class="softList">${stats}</ul></div><div class="mutedCard"><h4>名所</h4><ul class="softList">${sights}</ul></div><div class="mutedCard"><h4>宿場の歴史年表</h4><ol class="timeline">${tl}</ol></div><div class="detailSubtle">※人口・家数は主に近世後期（本文に記載のあるもの）です。名所・年表は講演用の要約です。</div>`;
+}
+const COLOR={
+ mountain:'#c8c9c3',cliff:'#bcb6a5',slide:'#a8c9b2',terrace:'#f4ba8a',foot:'#eec9ac',fan:'#fff3a2',levee:'#fde391',highchannel:'#ffe193',sand:'#ffe0a4',valley:'#c4dfb5',plain:'#b7ddb1',backswamp:'#8bc7ce',oldriver:'#a6cfec',scour:'#81bce0',riverbed:'#e1e6bf',water:'#c0d8e9',oldwater:'#badce0',cut:'#dabacb',farm:'#e2d3bd',reclaimed:'#d8c4ed',filled:'#e7b1c1',work:'#d4bbbb',unknown:'#adbfb2'};
+// 国土地理院の分類コードと分類の対応に基づく簡易配色（地理院のstyle.jsの厳密な再現ではない）。
+const groups={
+ mountain:[10101,11201,11202,11203,11204,1010101],cliff:[10202,10204,2010201],slide:[10205,10206],
+ terrace:[10301,10302,10303,10304,10305,10306,10307,10308,10310,10312,10314,10508,2010101],
+ foot:[10401,10402,10403,10404,10406,10407,3010101],fan:[10501,10502,3020101],levee:[10503,3040101],highchannel:[10506,10507,10801],sand:[10504,10505,10512,3050101],valley:[10601,2010301],plain:[10701,10702,10705,3030101],backswamp:[10703,10804,3030201],oldriver:[10704,3040201,3040202],scour:[3040301],riverbed:[10802,10803,10807,10808],water:[10805,10806,10901,10903,5010201],oldwater:[10904,5010301],cut:[11001,11003,11009,11011,4010301],farm:[11002],reclaimed:[11008,4010101],filled:[11004,11005,11006,11007,11014,4010201],work:[11010]
+};
+const CLASS_LOOKUP={};for(const [name,nums] of Object.entries(groups))for(const num of nums)CLASS_LOOKUP[String(num)]=name;
+function classColor(properties){const code=String(properties?.code??properties?.Code??'');return COLOR[CLASS_LOOKUP[code]||'unknown'];}
+const BUNKEN_DIRECT_MAPS={
+  15:'https://stroly.com/maps/1631855667?lang=ja', // 蒲原宿
+  16:'https://stroly.com/maps/1631855770?lang=ja', // 由比宿
+  17:'https://stroly.com/maps/1628225110?lang=ja', // 興津宿
+  18:'https://stroly.com/maps/1631855816?lang=ja', // 江尻宿
+  19:'https://stroly.com/maps/1628225256?lang=ja', // 府中宿
+  20:'https://stroly.com/maps/1628225321?lang=ja', // 丸子宿
+  21:'https://stroly.com/maps/1631168167?lang=ja', // 岡部宿
+  22:'https://stroly.com/maps/1628225442?lang=ja'  // 藤枝宿
+};
+// The other 14 do not have verified post-town-specific image deeplinks
+// for the 1806 shogunate survey. Provide a separate, clearly labelled 1703 atlas.
+// This alternate atlas is NOT the same work as 東海道分間延絵図.
+const BUNKEN_ALTERNATE_URL='https://ch.kanagawa-museum.jp/dm/bungenezu/collection/m_maki3_01.html';
+const BUNKEN_ORIGINAL_ARCHIVE='https://colbase.nich.go.jp/collection_items/tnm/P-582?locale=ja';
+function download(canvas,filename){return new Promise((resolve,reject)=>{canvas.toBlob(blob=>{if(!blob){reject(new Error('PNGを生成できません。ブラウザのCORS設定をご確認ください。'));return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),12000);resolve()},'image/png')});}
+const $ = id => document.getElementById(id);
+const VW = 512, VH = 340, MIN_Z = 5, MAX_Z = 18;
+const defaults = ['std','seamlessphoto','gazo1','historical','hillshademap','geology','lcm25k','experimental_landformclassification1','vegetation','did2020','lcmfc2','hazard'];
+Object.assign(LAYERS, {
+  pale:{...PALE,source:'国土地理院',info:'地名や道路を淡い配色で表示します。',legend:GSI_INFO},
+  gazo1:{label:'空中写真（1974～1978年）',url:ROOT+'gazo1/{z}/{x}/{y}.jpg',minZoom:10,maxZoom:17,source:'国土地理院・国土画像情報',info:'1974～1978年撮影の空中写真です。撮影年は場所により異なります。',legend:GSI_INFO+'#gazo1'},
+  hillshademap:{label:'陰影起伏図',url:ROOT+'hillshademap/{z}/{x}/{y}.png',minZoom:2,maxZoom:16,source:'国土地理院',info:'標高データに基づく陰影で、谷や尾根、段丘崖などの起伏を示します。',legend:'https://www.gsi.go.jp/bousaichiri/hillshademap.html'},
+  did2020:{label:'人口集中地区（2020年）',url:'https://maps.gsi.go.jp/xyz/did2020/{z}/{x}/{y}.png',minZoom:8,maxZoom:18,alpha:.8,source:'総務省統計局・令和2年国勢調査',info:'令和2年国勢調査で設定された人口集中地区（DID）の区域を表示します。',legend:'https://www.stat.go.jp/data/chiri/1-3.htm'}
+});
+Object.assign(LAYERS.std,{label:'標準地図',source:'国土地理院',info:'国土地理院の標準地図です。地名、道路・鉄道、水系などの位置を確認できます。'});
+Object.assign(LAYERS.experimental_landformclassification1,{minZoom:14});
+Object.assign(LAYERS.historical,{info:'今昔マップ on the webの地形図を表示します。関東編・浜松・豊橋編の年代を各画面で指定できます。地域や図幅により収録範囲が異なります。'});
+const credit = {seamlessphoto:'国土地理院・全国最新写真（シームレス）',std:'国土地理院・標準地図',pale:'国土地理院・淡色地図',gazo1:'国土地理院・国土画像情報',hillshademap:'国土地理院・陰影起伏図',lcm25k:'国土地理院・土地条件図',lcmfc2:'国土地理院・治水地形分類図',experimental_landformclassification1:'国土地理院・地形分類（自然地形）を簡易配色',geology:'産総研地質調査総合センター・20万分の1日本シームレス地質図V2',vegetation:'環境省 第6～7回自然環境保全基礎調査／エコリス地図タイル',historical:'今昔マップ on the web',hazard:'ハザードマップポータルサイト（国土交通省・国土地理院）',did2020:'総務省統計局・令和2年国勢調査'};
+const surfaces = [], cache = new Map();
+let place = PLACES[0], center = project(place.lat,place.lon), zoom = place.zoom-2, detailPanel = null;
+let frame = 0, running = 0, visibleJobs = new Map();
+function project(lat,lon){
+  const r = Math.max(-85.05112878,Math.min(85.05112878,lat))*Math.PI/180;
+  return {x:(lon+180)/360,y:(1-Math.asinh(Math.tan(r))/Math.PI)/2};
+}
+function locationOf(c=center){return {lon:c.x*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*c.y)))*180/Math.PI};}
+function setCenter(x,y){center={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};schedule();}
+function opt(value,label){return new Option(label,value);}
+function stationHome(){
+  closeSearchResults();
+  selectedLocation = {lat:place.lat,lon:place.lon,label:place.name,zoom:place.zoom-2,station:true};
+  $('selectedPlace').textContent=place.name;
+  $('openInfo').disabled=false;
+  $('openInfo').title='';
+  $('searchQuery').value='';
+  resetSelectedLocation();
+}
+function historyRegion(p){
+  if(p.region!=='auto')return HISTORICAL_DATASETS[p.region];
+  let nearest=PLACES[0],best=Infinity;
+  for(const town of PLACES){const pos=project(town.lat,town.lon),dist=(pos.x-center.x)**2+(pos.y-center.y)**2;if(dist<best){best=dist;nearest=town;}}
+  return nearest.number<=19?HISTORICAL_DATASETS.kanto:nearest.number>=28?HISTORICAL_DATASETS.hamamatsu:null;
+}
+function layersFor(p){
+  const layer=LAYERS[p.key];
+  if(['std','pale'].includes(p.key))return [layer];
+  if(p.key==='historical'){
+    const d=historyRegion(p);
+    if(!d)return [PALE];
+    return [PALE,{url:'https://ktgis.net/kjmapw/kjtilemap/'+d.folder+'/'+p.period[d.key]+'/{z}/{x}/{y}.png',minZoom:8,maxZoom:d.maxZoom,tms:true}];
+  }
+  if(p.key==='hazard')return [PALE,...[...p.hazards].flatMap(k=>HAZARD_GROUPS[k].layers.map(layer=>({...layer,minZoom:2,maxZoom:17,alpha:p.opacity})))];
+  return [PALE,layer];
+}
+function describe(p){
+  if(p.key==='historical'){
+    const d=historyRegion(p);return d?d.label+' '+d.periods[p.period[d.key]]:'自動選択の対象外';
+  }
+  if(p.key==='hazard')return [...p.hazards].map(k=>HAZARD_GROUPS[k].label).join('・')||'災害種別未選択';
+  return credit[p.key];
+}
+function attribution(p){return credit[p.key]+(['std','pale'].includes(p.key)?'':' ／ 背景：国土地理院・淡色地図');}
+function providerURL(p){
+  const {lat,lon}=locationOf(),a=lat.toFixed(6),b=lon.toFixed(6),z=Math.round(zoom);
+  if(p.key==='historical'){
+    const d=historyRegion(p);if(!d)return 'https://www.gis.pref.shizuoka.jp/?z='+z+'&ll='+a+'%2C'+b+'&t=roadmap&mp=1701&op=100&vlf=000001';
+    return 'https://ktgis.net/kjmapw/kjmapw.html?lat='+a+'&lng='+b+'&zoom='+Math.min(z,d.maxZoom)+'&dataset='+d.key+'&age='+Object.keys(d.periods).indexOf(p.period[d.key])+'&screen=1';
+  }
+  if(p.key==='geology')return 'https://gbank.gsj.jp/geonavi/geonavi.php#'+z+','+a+','+b;
+  if(p.key==='vegetation')return 'https://map.ecoris.info/vege67.html#'+Math.min(15,z)+'/'+a+'/'+b;
+  if(p.key==='hazard')return 'https://disaportal.gsi.go.jp/hazardmap/maps/index.html?ll='+a+','+b+'&z='+z+'&base=pale';
+  const base=p.key==='std'?'std':'pale',ls=p.key===base?base:base+'%7C'+p.key;
+  return 'https://maps.gsi.go.jp/#'+z+'/'+a+'/'+b+'/&base='+base+'&ls='+ls+'&disp='+(p.key===base?'1':'11')+'&lcd='+p.key;
+}
+// Rasterize geographic vector tiles once. Each canvas clips polygons at its tile edges.
+function vectorImage(data,z,tx,ty){
+  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d'),k=256*2**z;
+  for(const f of (data.features||[data])){
+    const geom=f.geometry;if(!geom)continue;
+    const polygons=geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
+    ctx.fillStyle=classColor(f.properties);
+    for(const polygon of polygons){
+      ctx.beginPath();
+      for(const ring of polygon){for(let i=0;i<ring.length;i++){const w=project(ring[i][1],ring[i][0]);const x=w.x*k-tx*256,y=w.y*k-ty*256;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();}
+      ctx.fill('evenodd');
+    }
+  }
+  return c;
+}
+async function decodeBlob(blob){
+  if(typeof createImageBitmap==='function'){try{return await createImageBitmap(blob);}catch{}}
+  const url=URL.createObjectURL(blob);try{return await loadImage(url);}finally{URL.revokeObjectURL(url);}
+}
+function loadImage(url){
+  return new Promise((resolve,reject)=>{const im=new Image();const timer=setTimeout(()=>{im.src='';reject(new Error('timeout'));},25000);im.onload=()=>{clearTimeout(timer);resolve(im);};im.onerror=()=>{clearTimeout(timer);reject(new Error('image'));};im.src=url;});
+}
+async function fetchTile(job){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    let res;
+    try{res=await fetch(job.url,{mode:'cors',signal:controller.signal,credentials:'omit'});}
+    catch(e){
+      if(job.vector||controller.signal.aborted)throw e;
+      // Some tile servers permit display but omit canvas-export CORS headers.
+      return {kind:'ok',image:await loadImage(job.url),displayOnly:true};
+    }
+    if(res.status===404||res.status===410||res.status===204)return {kind:'missing'};
+    if(!res.ok)throw Error('HTTP '+res.status);
+    if(job.vector)return {kind:'ok',image:vectorImage(await res.json(),job.z,job.x,job.y)};
+    return {kind:'ok',image:await decodeBlob(await res.blob())};
+  }finally{clearTimeout(timer);}
+}
+async function acquire(job){
+  try{return await fetchTile(job);}
+  catch(e){
+    if(!lastVisible.has(job.url))throw e;
+    await new Promise(done=>setTimeout(done,650));
+    if(!lastVisible.has(job.url))throw e;
+    return fetchTile(job);
+  }
+}
+function tileURL(source,z,x,y){
+  return source.url.replace('{z}',z).replace('{x}',x).replace('{y}',source.tms?2**z-y-1:y);
+}
+// Re-use a previously loaded coarser tile while the new zoom level is downloading.
+function parentPreview(ctx,source,z,x,y,dx,dy,size){
+  for(let step=1;step<=2&&z-step>=(source.minZoom||2);step++){
+    const n=2**step,url=tileURL(source,z-step,Math.floor(x/n),Math.floor(y/n)),parent=cache.get(url);
+    if(parent?.kind!=='ok')continue;
+    const part=parent.image.width/n;
+    ctx.drawImage(parent.image,(x%n)*part,(y%n)*part,part,part,dx,dy,size+.06,size+.06);
+    return !!parent.displayOnly;
+  }
+  return false;
+}
+function pump(){
+  for(const [url,job] of visibleJobs){
+    if(running>=12)break;
+    visibleJobs.delete(url);
+    if(cache.has(url))continue;
+    const entry={kind:'pending'};cache.set(url,entry);running++;
+    acquire(job).catch(()=>({kind:'error'})).then(result=>{
+      if(cache.get(url)===entry)Object.assign(entry,result);
+      running--;schedule();pump();
+    });
+  }
+}
+function drawLayer(ctx,source,level,worldSize,quality){
+  const count={ok:0,pending:0,error:0,missing:0,displayOnly:false,tooSmall:false};
+  if(level<(source.minZoom??2)){count.tooSmall=true;return count;}
+  const z=Math.min(Math.max(Math.floor(level)+quality,source.minZoom||2),source.maxZoom),n=2**z,size=worldSize/n;
+  const left=center.x*worldSize-VW/2,top=center.y*worldSize-VH/2;
+  ctx.save();ctx.globalAlpha=source.alpha??1;
+  for(let y=Math.max(0,Math.floor(top/size));y<Math.min(n,Math.ceil((top+VH)/size));y++){
+    for(let x=Math.max(0,Math.floor(left/size));x<Math.min(n,Math.ceil((left+VW)/size));x++){
+      const url=tileURL(source,z,x,y),dx=x*size-left,dy=y*size-top;
+      currentURLs.add(url);
+      const entry=cache.get(url);
+      if(!entry||entry.kind==='pending'){
+        if(!entry)visibleJobs.set(url,{url,z,x,y,vector:source.type==='geojson'});
+        count.pending++;if(parentPreview(ctx,source,z,x,y,dx,dy,size))count.displayOnly=true;continue;
+      }
+      count[entry.kind]++;if(entry.kind!=='ok')continue;
+
+      ctx.drawImage(entry.image,dx,dy,size+.06,size+.06);if(entry.displayOnly)count.displayOnly=true;
+    }
+  }
+  ctx.restore();return count;
+}
+function drawReference(ctx,worldSize){
+  const pos=project(selectedLocation.lat,selectedLocation.lon),x=VW/2+(pos.x-center.x)*worldSize,y=VH/2+(pos.y-center.y)*worldSize;
+  ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle='#c63724';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke();
+  const mpp=40075016.686*Math.cos(locationOf().lat*Math.PI/180)/worldSize,limit=mpp*88;
+  const power=10**Math.floor(Math.log10(limit)),meters=([5,2,1].find(v=>v*power<=limit)??1)*power,w=meters/mpp;
+  ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillRect(8,VH-32,w+15,25);
+  ctx.fillStyle='#182f38';ctx.font='15px sans-serif';ctx.fillText(meters>=1000?+(meters/1000).toFixed(2)+' km':Math.round(meters)+' m',14,VH-16);
+  ctx.strokeStyle='#25343b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(14,VH-14);ctx.lineTo(14,VH-11);ctx.lineTo(14+w,VH-11);ctx.lineTo(14+w,VH-14);ctx.stroke();
+}
+function paint(p,canvas,quality=0){
+  const ctx=canvas.getContext('2d'),worldSize=256*2**zoom;
+  ctx.setTransform(canvas.width/VW,0,0,canvas.height/VH,0,0);ctx.fillStyle='#e4eae8';ctx.fillRect(0,0,VW,VH);
+  const sources=layersFor(p),counts=sources.map(src=>drawLayer(ctx,src,zoom,worldSize,quality)),base=counts[0];
+  const thematic=counts.slice(1),all=counts;
+  const pending=all.some(c=>c.pending),failed=all.some(c=>c.error),missing=all.some(c=>c.missing);
+  let note='';
+  if(pending)note='読込中…';
+  else if(failed)note='一部の地図を取得できません';
+  else if(!base.ok)note='背景地図のデータなし';
+  else if(p.key==='historical'&&sources.length===1)note='旧版図は地域を指定';
+  else if(p.key==='hazard'&&sources.length===1)note='災害種別を選択';
+  else if(thematic.some(c=>c.tooSmall))note='主題図は拡大して表示';
+  else if(thematic.length&&!thematic.some(c=>c.ok))note='この範囲の主題タイルなし';
+  else if(missing)note='一部のタイルなし';
+  drawReference(ctx,worldSize);
+  return {note,pending,displayOnly:counts.some(c=>c.displayOnly),incomplete:!!note};
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(render);}
+function render(){
+  frame=0;visibleJobs=new Map();
+  for(const p of surfaces){
+    p.state=paint(p,p.canvas);const note=p.state.note,desc=describe(p);
+    p.meta.textContent=note||desc;p.meta.title=[desc,note,attribution(p)].filter(Boolean).join(' ｜ ');
+    p.legend.href=LAYERS[p.key].legend;
+    if(p===surfaces[0])p.legend.textContent='地理院・出典';
+  }
+  const {lat,lon}=locationOf();$('readout').textContent='中心 '+lat.toFixed(5)+'°, '+lon.toFixed(5)+'°　｜　ZL '+Number(zoom.toFixed(1));
+  $('minus').disabled=zoom<=MIN_Z;$('plus').disabled=zoom>=MAX_Z;
+  if(detailPanel&&$('detail').open){
+    const p=detailPanel,s=paint(p,$('bigMap'),1);p.detailState=s;
+    $('detailStatus').textContent=[describe(p),s.note].filter(Boolean).join('　｜　');$('provider').href=providerURL(p);
+  }
+  renderComparison();
+  if(cache.size>640){
+    for(const [url,e] of cache){if(cache.size<=480)break;if(e.kind!=='pending'&&!currentURLs.has(url)){cache.delete(url);e.image?.close?.();}}
+  }
+  refreshGoogleFooter();
+  lastVisible=new Set(currentURLs);currentURLs.clear();pump();
+}
+const currentURLs=new Set();
+let lastVisible=new Set();
+function addPan(canvas){
+  const pointers=new Map();let old=null;
+  function position(clientX,clientY){const r=canvas.getBoundingClientRect();return {x:(clientX-r.left)/r.width*VW-VW/2,y:(clientY-r.top)/r.height*VH-VH/2};}
+  function gesture(){const pts=[...pointers.values()];if(!pts.length)return null;if(pts.length===1)return {...pts[0],span:0};
+    return {x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2,span:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)};}
+  canvas.addEventListener('pointerdown',e=>{if(e.button!==0||pointers.size>=2)return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,position(e.clientX,e.clientY));old=gesture();});
+  canvas.addEventListener('pointermove',e=>{
+    if(!pointers.has(e.pointerId)||!old)return;
+    pointers.set(e.pointerId,position(e.clientX,e.clientY));const next=gesture(),before=256*2**zoom;
+    if(old.span>0&&next.span>0)zoom=Math.max(MIN_Z,Math.min(MAX_Z,zoom+Math.log2(next.span/old.span)));
+    const after=256*2**zoom;setCenter(center.x+old.x/before-next.x/after,center.y+old.y/before-next.y/after);old=next;
+  });
+  function end(e){pointers.delete(e.pointerId);old=gesture();}
+  for(const evt of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(evt,end);
+  let lastWheel=0;
+  canvas.addEventListener('wheel',e=>{e.preventDefault();if(!e.deltaY||performance.now()-lastWheel<95)return;lastWheel=performance.now();zoomBy(e.deltaY<0?1:-1,position(e.clientX,e.clientY));},{passive:false});
+  canvas.addEventListener('dblclick',e=>{e.preventDefault();zoomBy(e.shiftKey?-1:1,position(e.clientX,e.clientY));});
+  canvas.addEventListener('keydown',e=>{
+    const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if(arrows[e.key]){e.preventDefault();const [dx,dy]=arrows[e.key],step=64/(256*2**zoom);setCenter(center.x+dx*step,center.y+dy*step);}
+    if(['+','=','-'].includes(e.key)){e.preventDefault();zoomBy(e.key==='-'?-1:1);}
+  });
+}
+function zoomBy(delta,anchor={x:0,y:0}){
+  const before=256*2**zoom;zoom=Math.max(MIN_Z,Math.min(MAX_Z,Math.round(zoom)+delta));
+  const after=256*2**zoom;setCenter(center.x+anchor.x*(1/before-1/after),center.y+anchor.y*(1/before-1/after));
+}
+function openDetail(p){
+  detailPanel=p;$('detailTitle').textContent=LAYERS[p.key].label;
+  $('layerInfo').textContent=LAYERS[p.key].info+'　出典：'+attribution(p);
+  $('detailSettings').hidden=!['historical','hazard'].includes(p.key);
+  $('detailSettings').onclick=()=>showSettings(p);$('detail').showModal();schedule();
+}
+function showSettings(p){
+  const box=$('options');box.replaceChildren();
+  $('settingsTitle').textContent=LAYERS[p.key].label+'の設定';
+  function dropdown(label,values,value,onchange){
+    const wrap=document.createElement('label'),select=document.createElement('select');wrap.append(label+' ',select);box.append(wrap);
+    for(const [v,t] of Object.entries(values))select.add(opt(v,t));select.value=value;select.onchange=()=>{onchange(select.value);schedule();};return select;
+  }
+  function controls(){
+    box.replaceChildren();
+    if(p.key==='historical'){
+      dropdown('地域',{auto:'自動（最寄りの宿場で選択）',kanto:'関東編',hamamatsu:'浜松・豊橋編'},p.region,v=>{p.region=v;controls();});
+      const d=historyRegion(p);if(d)dropdown('年代',d.periods,p.period[d.key],v=>p.period[d.key]=v);
+      $('settingsNote').textContent=d?'この画面だけに適用します。別の枠にも旧版地形図を選ぶと、異なる年代を比較できます。':'最寄りの宿場は自動選択の対象外です。地域を手動で指定するか、「拡大」から静岡県GISを参照できます。';
+    }else{
+      for(const [key,group] of Object.entries(HAZARD_GROUPS)){
+        const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=p.hazards.has(key);
+        check.onchange=()=>{if(check.checked)p.hazards.add(key);else p.hazards.delete(key);schedule();};label.append(check,group.label);box.append(label);
+      }
+      dropdown('表示濃度',{'0.6':'60%','0.8':'80%','1.0':'100%'},p.opacity.toFixed(1),v=>p.opacity=Number(v));
+      $('settingsNote').textContent='選択した災害情報をこの画面に重ねます。未着色の場所にもデータ未整備の区域が含まれます。';
+    }
+  }
+  controls();$('settings').showModal();
+}
+function buildPanel(key,i){
+  const el=document.createElement('section');el.className='card'+(i===0?' master':'');
+  el.setAttribute('aria-label','地図 '+(i+1));el.innerHTML='<div class="cap"></div><canvas class="map" width="512" height="340"></canvas><div class="foot"><span class="meta"></span><button class="settingsBtn">設定</button><a target="_blank" rel="noopener">凡例・出典</a></div>';
+  const p={element:el,key,region:'auto',period:{kanto:'00',hamamatsu:'00'},hazards:new Set(['flood']),opacity:.8,canvas:el.querySelector('canvas'),meta:el.querySelector('.meta'),legend:el.querySelector('a')};
+  const settings=el.querySelector('.settingsBtn'),cap=el.querySelector('.cap');
+  function sync(){
+    const labels={historical:'今昔マップ on the web',geology:'産総研・凡例',vegetation:'エコリス・凡例',did2020:'総務省統計局',hazard:'ハザード・出典'};
+    p.legend.textContent=labels[p.key]||'地理院・出典';p.legend.title=attribution(p)+'（凡例・資料）';
+    settings.hidden=!['historical','hazard'].includes(p.key);p.canvas.setAttribute('aria-label',i===0?'標準地図。ドラッグ・矢印キーで移動':LAYERS[p.key].label+'を拡大');}
+  if(!i){
+    const tabs=document.createElement('div');tabs.className='mapTabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','操作地図の種類');
+    tabs.innerHTML='<button id="gsiTab" type="button" role="tab" aria-selected="true" aria-controls="gsiPanel">地理院 標準地図</button><button id="googleTab" type="button" role="tab" aria-selected="false" aria-controls="googleHost" tabindex="-1">Google Maps</button>';
+    cap.append(tabs);
+    p.canvas.id='gsiPanel';p.canvas.setAttribute('role','tabpanel');p.canvas.setAttribute('aria-labelledby','gsiTab');
+    const host=document.createElement('div');host.id='googleHost';host.className='googleHost';host.hidden=true;host.setAttribute('role','tabpanel');host.setAttribute('aria-labelledby','googleTab');
+    host.innerHTML='<div id="googleNotice" class="googleNotice"><p id="googleNoticeText">Google Mapsとの連動にはAPIキーが必要です。</p><button type="button" id="configureGoogle">Google Mapsを設定</button></div>';
+    p.canvas.after(host);
+    tabs.querySelector('#gsiTab').onclick=()=>switchMaster('gsi');tabs.querySelector('#googleTab').onclick=()=>switchMaster('google');
+    host.querySelector('#configureGoogle').onclick=openGoogleSettings;
+    tabs.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();const next=masterProvider==='gsi'?'google':'gsi';switchMaster(next);$(next==='gsi'?'gsiTab':'googleTab').focus();}});
+    p.canvas.tabIndex=0;addPan(p.canvas);
+  }else{
+    const select=document.createElement('select');select.setAttribute('aria-label','画面'+(i+1)+'の地図');
+    for(const k of [...defaults,'pale'])select.add(opt(k,LAYERS[k].label));
+    select.value=key;select.onchange=()=>{p.key=select.value;sync();updateComparisonSelection();schedule();};cap.append(select);
+    p.canvas.onclick=()=>openDetail(p);
+  }
+  const expand=document.createElement('button');expand.textContent='拡大';expand.className='expand';expand.setAttribute('aria-label','画面'+(i+1)+'を拡大表示');expand.onclick=()=>openDetail(p);cap.append(expand);
+  if(!i){expand.id='masterAction';expand.onclick=()=>masterProvider==='google'?openGoogleSettings():openDetail(p);}
+  settings.onclick=()=>showSettings(p);sync();addComparisonChoice(p);surfaces.push(p);$('atlas').append(el);
+}
+const newLink=(text,url)=>{const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_blank';a.rel='noopener';a.className='sourceLink';return a;};
+$('openInfo').onclick=()=>{
+  $('infoTitle').textContent=place.name+'（'+place.city+'）';renderInfoPanels(place);
+  const direct=BUNKEN_DIRECT_MAPS[place.number],links=$('infoLinks');links.replaceChildren(newLink('宿場の位置資料',place.source));
+  if(direct)links.append(newLink('東海道分間延絵図（この宿）',direct));
+  else links.append(newLink('東海道分間絵図（1703年・別史料）',BUNKEN_ALTERNATE_URL),newLink('幕府版「分間延絵図」原本（巻物全体）',BUNKEN_ORIGINAL_ARCHIVE));
+  $('info').showModal();
+};
+function canvasOf(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+async function exportPNG(single){
+  const panels=single?[single]:surfaces;
+  const notices=[];
+  if(masterProvider==='google'&&!single)notices.push('Google Mapsの枠はPNG画像に含まれません。');
+  if(panels.some(p=>p.key==='vegetation'))notices.push('植生図：エコリスの利用条件をご確認ください。タイルの無断複製頒布はできません。');
+  if(panels.some(p=>p.key==='historical'))notices.push('旧版地形図：今昔マップ on the webの使用上の注意（https://ktgis.net/kjmapw/note.html）をご確認ください。');
+  if(notices.length&&!confirm(notices.join('\n')+'\nこの表示をPNGで保存しますか？'))return;
+  const btn=single?$('saveOne'):$('saveSheet');btn.disabled=true;
+  try{
+    const scale=single?4:1,mapW=VW*scale,mapH=VH*scale,head=46*scale,foot=72*scale,gap=9*scale;
+    const cols=single?1:4,rows=single?1:3,cellW=mapW,cellH=head+mapH+foot,top=65*scale;
+    const c=canvasOf(cols*(cellW+gap)+gap,top+rows*(cellH+gap)),ctx=c.getContext('2d'),{lat,lon}=locationOf();
+    ctx.fillStyle='#eef3f1';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#163a3d';ctx.font='bold '+(24*scale)+'px sans-serif';ctx.fillText('地誌学的スキーム',gap,30*scale);
+    ctx.font=(14*scale)+'px sans-serif';ctx.fillText('選択地点：'+selectedLocation.label+'　中心 '+lat.toFixed(5)+'°, '+lon.toFixed(5)+'°　ZL '+Number(zoom.toFixed(2)),gap,53*scale);
+    let incomplete=false;
+    panels.forEach((p,i)=>{
+      const x=gap+i%cols*(cellW+gap),y=top+Math.floor(i/cols)*(cellH+gap);
+      if(!single&&p===surfaces[0]&&masterProvider==='google'){
+        ctx.fillStyle='#fff';ctx.fillRect(x,y,cellW,cellH);ctx.fillStyle='#183840';ctx.font='bold '+(19*scale)+'px sans-serif';ctx.fillText('Google Maps',x+9*scale,y+29*scale);ctx.font=(15*scale)+'px sans-serif';ctx.fillText('この枠は画像保存の対象外です',x+25*scale,y+cellH/2);return;
+      }
+      const screenshot=canvasOf(mapW,mapH),state=paint(p,screenshot,single?1:0);
+      if(state.displayOnly)throw Error('この画面に画像保存を許可していない配信元のタイルが含まれます。');
+      incomplete ||=state.incomplete;
+      ctx.fillStyle='#fff';ctx.fillRect(x,y,cellW,cellH);ctx.fillStyle='#183840';ctx.font='bold '+(19*scale)+'px sans-serif';ctx.fillText(LAYERS[p.key].label,x+9*scale,y+29*scale,cellW-18*scale);
+      ctx.drawImage(screenshot,x,y+head);ctx.font=(13*scale)+'px sans-serif';
+      const fy=y+head+mapH;
+      ctx.fillText([p.key==='historical'||p.key==='hazard'?describe(p):'',state.note].filter(Boolean).join(' ｜ '),x+9*scale,fy+16*scale,cellW-18*scale);
+      ctx.fillText('出典：'+attribution(p),x+9*scale,fy+37*scale,cellW-18*scale);
+      ctx.fillText(selectedAttribution(),x+9*scale,fy+58*scale,cellW-18*scale);
+    });
+    if(incomplete&&!confirm('読み込み中、未収録または未取得の部分があります。現在の状態で保存しますか？'))return;
+    await download(c,'地誌学的スキーム_'+selectedLocation.label.replace(/[\\/:*?"<>|]/g,'_')+'_'+(single?LAYERS[single.key].label:'12画面')+'.png');
+  }catch(e){alert('PNGを保存できませんでした。'+e.message);}finally{btn.disabled=false;schedule();}
+}
+const comparisonSelection = new Set();
+let comparisonViews = [];
+let comparisonHasGoogle = false;
+
+function comparisonName(panel) {
+  return panel === surfaces[0] && masterProvider === 'google' ? 'Google Maps' : LAYERS[panel.key].label;
+}
+function updateComparisonSelection() {
+  for (const panel of surfaces) {
+    const selected = comparisonSelection.has(panel);
+    panel.compareCheckbox.checked = selected;
+    panel.compareCheckbox.disabled = !selected && comparisonSelection.size === 2;
+    panel.compareCheckbox.setAttribute('aria-label', comparisonName(panel) + 'を比較に選択');
+    panel.element.classList.toggle('comparisonSelected', selected);
+  }
+  $('compareSelected').disabled = comparisonSelection.size !== 2;
+  $('compareSelected').textContent = '2枚を比較（' + comparisonSelection.size + '/2）';
+  $('compareSelected').title = [...comparisonSelection].map(comparisonName).join(' / ');
+}
+function addComparisonChoice(panel) {
+  const label = document.createElement('label');
+  label.className = 'comparisonChoice';
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  panel.compareCheckbox = checkbox;
+  label.append(checkbox, '比較');
+  panel.element.querySelector('.foot').prepend(label);
+  checkbox.addEventListener('change', () => {
+    if (!checkbox.checked) comparisonSelection.delete(panel);
+    else if (comparisonSelection.size < 2) comparisonSelection.add(panel);
+    updateComparisonSelection();
+  });
+}
+function buildComparisonView(panel, side) {
+  const section = document.createElement('section');
+  section.className = 'comparisonPane';
+  const heading = document.createElement('h3');
+  heading.textContent = comparisonName(panel);
+  const mapArea = document.createElement('div');
+  mapArea.className = 'comparisonMap';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 680;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', (side === 0 ? '左' : '右') + 'の比較地図。ドラッグ・矢印キーで移動');
+  mapArea.append(canvas);
+  addPan(canvas);
+  const caption = document.createElement('div');
+  caption.className = 'comparisonCaption';
+  const state = document.createElement('span');
+  state.className = 'comparisonState';
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.textContent = '設定';
+  const isGoogle = panel === surfaces[0] && masterProvider === 'google';
+  settings.hidden = !isGoogle && !['historical', 'hazard'].includes(panel.key);
+  settings.onclick = () => isGoogle ? openGoogleSettings() : showSettings(panel);
+  const source = document.createElement('a');
+  source.target = '_blank';
+  source.rel = 'noopener';
+  source.textContent = '凡例・出典';
+  source.href = isGoogle ? surfaces[0].legend.href : LAYERS[panel.key].legend;
+  caption.append(state, settings, source);
+  const description = document.createElement('p');
+  description.className = 'comparisonDescription';
+  section.append(heading, mapArea, caption, description);
+  $('comparisonGrid').append(section);
+  if (isGoogle) {
+    canvas.hidden = true;
+    const host = $('googleHost');
+    mapArea.append(host);
+    host.removeAttribute('aria-labelledby');
+    host.setAttribute('role', 'group');
+    host.setAttribute('aria-label', 'Google Mapsの比較地図');
+    comparisonHasGoogle = true;
+    if (googleKey) loadGoogleMap();
+  }
+  return {panel, canvas, state, description, source, isGoogle};
+}
+function openComparison() {
+  if (comparisonSelection.size !== 2 || $('comparison').open) return;
+  $('comparisonGrid').replaceChildren();
+  comparisonHasGoogle = false;
+  // Selection order determines the left and right sides.
+  comparisonViews = [...comparisonSelection].map(buildComparisonView);
+  $('comparison').showModal();
+  $('comparison').scrollTop = 0;
+  document.body.classList.add('comparing');
+  googleLastView = null;
+  schedule();
+}
+function renderComparison() {
+  if (!$('comparison').open) return;
+  $('comparisonReadout').textContent = $('readout').textContent;
+  $('compareMinus').disabled = zoom <= MIN_Z;
+  $('comparePlus').disabled = zoom >= MAX_Z;
+  for (const view of comparisonViews) {
+    if (view.isGoogle) {
+      view.state.textContent = googleReady ? 'Google Maps・連動中' : googleStatus;
+      view.description.textContent = 'Google Maps';
+      const loc = locationOf();
+      view.source.href = 'https://www.google.com/maps/@?api=1&map_action=map&center=' + loc.lat + ',' + loc.lon + '&zoom=' + Math.round(zoom);
+      continue;
+    }
+    const result = paint(view.panel, view.canvas, 1);
+    view.state.textContent = [describe(view.panel), result.note].filter(Boolean).join(' ｜ ');
+    view.description.textContent = '出典：' + attribution(view.panel);
+  }
+}
+function closeComparison() {
+  if (comparisonHasGoogle) {
+    const host = $('googleHost');
+    surfaces[0].canvas.after(host);
+    host.setAttribute('role', 'tabpanel');
+    host.setAttribute('aria-labelledby', 'googleTab');
+    host.removeAttribute('aria-label');
+    if (googleKey) loadGoogleMap();
+  }
+  comparisonViews = [];
+  comparisonHasGoogle = false;
+  $('comparisonGrid').replaceChildren();
+  document.body.classList.remove('comparing');
+  googleLastView = null;
+  schedule();
+}
+$('compareSelected').onclick = openComparison;
+$('compareMinus').onclick = () => zoomBy(-1);
+$('comparePlus').onclick = () => zoomBy(1);
+$('compareHome').onclick = resetSelectedLocation;
+$('comparison').addEventListener('close', closeComparison);
+
+$('place').add(new Option('宿場を選択',''));
+// A selected search result is shared by every viewport and exported map.
+let selectedLocation = {lat: place.lat, lon: place.lon, label: place.name, zoom: place.zoom - 2, station: true};
+let searchController = null;
+let searchRevision = 0;
+let masterProvider = 'gsi';
+let googleFrame = null;
+let googleReady = false;
+let googleFailed = false;
+let googleLastView = null;
+let googleStatus = 'APIキーを設定してください';
+let googleLoadTimer = null;
+let googleKey = '';
+try { googleKey = sessionStorage.getItem('schemeGoogleKey') || ''; } catch {}
+
+function selectedAttribution() {
+  return selectedLocation.station
+    ? '宿場位置：CODH「江戸宿場データセット」（CC BY 4.0）'
+    : '検索地点：国土地理院・地名検索';
+}
+function resetSelectedLocation() {
+  const point = project(selectedLocation.lat, selectedLocation.lon);
+  setCenter(point.x, point.y);
+  zoom = selectedLocation.zoom;
+  schedule();
+}
+function cancelSearch() {
+  searchRevision++;
+  searchController?.abort();
+  searchController = null;
+  $('searchButton').disabled = false;
+  $('searchForm').removeAttribute('aria-busy');
+}
+function closeSearchResults() {
+  cancelSearch();
+  $('searchResults').hidden = true;
+  $('searchQuery').setAttribute('aria-expanded', 'false');
+}
+function chooseSearchResult(result) {
+  closeSearchResults();
+  selectedLocation = {...result, zoom: 14, station: false};
+  $('selectedPlace').textContent = result.label;
+  $('searchQuery').value = result.label;
+  $('searchStatus').textContent = '';
+  $('place').value = '';
+  $('openInfo').disabled = true;
+  $('openInfo').title = '宿場を選ぶと、その宿場の解説と絵図を表示します';
+  resetSelectedLocation();
+}
+async function searchLocations(event) {
+  event.preventDefault();
+  const query = $('searchQuery').value.trim();
+  cancelSearch();
+  if (!query) { $('searchQuery').focus(); return; }
+  const revision = searchRevision;
+  const controller = new AbortController();
+  searchController = controller;
+  $('searchButton').disabled = true;
+  $('searchForm').setAttribute('aria-busy', 'true');
+  $('searchResults').hidden = false;
+  $('searchQuery').setAttribute('aria-expanded', 'true');
+  $('resultList').replaceChildren();
+  $('searchStatus').textContent = '検索しています…';
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const url = 'https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(query);
+    const response = await fetch(url, {signal: controller.signal, credentials: 'omit'});
+    if (!response.ok) throw new Error('search failed');
+    const data = await response.json();
+    if (revision !== searchRevision) return;
+    if (!Array.isArray(data)) throw new Error('invalid response');
+    const results = [], seen = new Set();
+    for (const feature of data) {
+      const [lon, lat] = feature.geometry?.coordinates || [];
+      const label = feature.properties?.title;
+      if (typeof label !== 'string' || !Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 85) continue;
+      const identity = label + '/' + lon + '/' + lat;
+      if (seen.has(identity)) continue;
+      seen.add(identity);
+      results.push({label, lon, lat});
+    }
+    // Prefer literal name matches, then nearby candidates, retaining the source names.
+    const normalized = query.normalize('NFKC').replace(/\s/g, '');
+    results.sort((a, b) => {
+      const rank = item => {
+        const label = item.label.normalize('NFKC').replace(/\s/g, '');
+        return label === normalized ? 0 : label.includes(normalized) ? 1 : 2;
+      };
+      const distance = item => {
+        const p = project(item.lat, item.lon);
+        return (p.x - center.x) ** 2 + (p.y - center.y) ** 2;
+      };
+      return rank(a) - rank(b) || distance(a) - distance(b);
+    });
+    $('searchStatus').textContent = results.length
+      ? results.length + '件の候補から場所を選んでください'
+      : '見つかりませんでした。都道府県名や市町村名、住所を加えて検索してください。';
+    for (const result of results) {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = result.label;
+      button.onclick = () => chooseSearchResult(result);
+      li.append(button);
+      $('resultList').append(li);
+    }
+  } catch (error) {
+    if (revision === searchRevision) $('searchStatus').textContent = '検索を取得できませんでした。通信状態を確認して、もう一度検索してください。';
+  } finally {
+    clearTimeout(timer);
+    if (revision === searchRevision) {
+      searchController = null;
+      $('searchButton').disabled = false;
+      $('searchForm').removeAttribute('aria-busy');
+    }
+  }
+}
+
+function openGoogleSettings() {
+  $('googleKey').value = googleKey;
+  $('googleKeyStatus').textContent = '';
+  $('googleAllowedSite').textContent = location.protocol === 'file:' ? 'https://chishigaku-scheme-yamamoto.well-lynx-8133.chatgpt.site/*' : location.origin + '/*';
+  $('localGoogleNote').hidden = location.protocol !== 'file:';
+  $('googleSettings').showModal();
+}
+function switchMaster(provider) {
+  masterProvider = provider;
+  const activeGoogle = provider === 'google';
+  $('gsiTab').setAttribute('aria-selected', String(!activeGoogle));
+  $('googleTab').setAttribute('aria-selected', String(activeGoogle));
+  $('gsiTab').tabIndex = activeGoogle ? -1 : 0;
+  $('googleTab').tabIndex = activeGoogle ? 0 : -1;
+  surfaces[0].canvas.hidden = activeGoogle;
+  $('googleHost').hidden = !activeGoogle;
+  $('masterAction').textContent = activeGoogle ? '設定' : '拡大';
+  $('masterAction').setAttribute('aria-label', activeGoogle ? 'Google Mapsの設定' : '画面1を拡大表示');
+  $('saveSheet').title = activeGoogle ? 'Google Mapsの枠を除いた地図をPNG保存' : '';
+  updateComparisonSelection();
+  if (activeGoogle && googleKey && !googleFrame) loadGoogleMap();
+  googleLastView = null;
+  schedule();
+}
+function setGoogleNotice(message) {
+  googleStatus = message;
+  $('googleNoticeText').textContent = message;
+  $('googleNotice').hidden = false;
+  schedule();
+}
+function sendGoogleView() {
+  if (masterProvider !== 'google' || !googleReady || !googleFrame) return;
+  const view = {x: center.x, y: center.y, zoom, lat: locationOf().lat, lon: locationOf().lon};
+  const unchanged = googleLastView && ['x', 'y', 'zoom'].every(k => Math.abs(view[k] - googleLastView[k]) < 1e-10);
+  if (unchanged) return;
+  googleLastView = view;
+  googleFrame.contentWindow.postMessage({channel: 'scheme-map', type: 'view', view}, location.protocol === 'file:' ? '*' : location.origin);
+}
+function refreshGoogleFooter() {
+  if (masterProvider !== 'google') return;
+  const p = surfaces[0];
+  p.meta.textContent = googleReady ? 'Google Maps・全画面連動' : googleStatus;
+  p.meta.title = p.meta.textContent;
+  p.legend.textContent = 'Google Maps';
+  const loc = locationOf();
+  p.legend.href = 'https://www.google.com/maps/@?api=1&map_action=map&center=' + loc.lat + ',' + loc.lon + '&zoom=' + Math.round(zoom);
+  sendGoogleView();
+}
+function googleClientDocument(key) {
+  // The API runs in a same-origin frame so replacing a key also resets its SDK.
+  const initial = {lat: locationOf().lat, lon: locationOf().lon, zoom};
+  const client = `
+    let map, applying = false, queuedFrame = 0;
+    let view = ${JSON.stringify(initial)};
+    const origin = ${JSON.stringify(location.origin)};
+    const post = (type, extra = {}) => parent.postMessage({channel: 'scheme-map', type, ...extra}, origin === 'null' ? '*' : origin);
+    const offset = () => Math.log2(document.getElementById('map').clientWidth / 512);
+    function applyView() {
+      if (!map || !document.getElementById('map').clientWidth) return;
+      applying = true;
+      const adjust = offset();
+      map.setOptions({minZoom: 5 + adjust, maxZoom: 18 + adjust});
+      map.moveCamera({center: {lat: view.lat, lng: view.lon}, zoom: view.zoom + adjust, tilt: 0, heading: 0});
+      requestAnimationFrame(() => { applying = false; queueViewport(); });
+    }
+    function queueViewport() {
+      if (queuedFrame) return;
+      queuedFrame = requestAnimationFrame(() => {
+        queuedFrame = 0;
+        if (applying || !map) return;
+        const bounds = map.getBounds(), c = map.getCenter();
+        if (!bounds || !c) return;
+        let span = (bounds.getNorthEast().lng() - bounds.getSouthWest().lng()) / 360;
+        if (span <= 0) span += 1;
+        const logicalZoom = Math.log2(512 / (256 * span));
+        view = {lat: c.lat(), lon: c.lng(), zoom: logicalZoom};
+        post('viewport', {view});
+      });
+    }
+    window.addEventListener('message', event => {
+      if (event.source !== parent || event.origin !== origin || event.data?.channel !== 'scheme-map') return;
+      if (event.data.type === 'view') { view = event.data.view; applyView(); }
+    });
+    window.gm_authFailure = () => post('error', {message: 'APIキー、Maps JavaScript APIの有効化、課金設定、利用サイトの制限を確認してください。'});
+    window.initSchemeGoogle = () => {
+      map = new google.maps.Map(document.getElementById('map'), {
+        center: {lat: view.lat, lng: view.lon}, zoom: view.zoom + offset(),
+        renderingType: google.maps.RenderingType.VECTOR, isFractionalZoomEnabled: true,
+        tilt: 0, heading: 0, tiltInteractionEnabled: false, headingInteractionEnabled: false,
+        gestureHandling: 'greedy', mapTypeControl: false, streetViewControl: false,
+        fullscreenControl: false, rotateControl: false, clickableIcons: false
+      });
+      map.addListener('bounds_changed', queueViewport);
+      map.addListener('tilesloaded', () => post('ready'));
+      new ResizeObserver(applyView).observe(document.getElementById('map'));
+      applyView();
+      post('initialized');
+    };
+    const script = document.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(${JSON.stringify(key)}) + '&loading=async&callback=initSchemeGoogle&language=ja&region=JP&v=quarterly';
+    script.async = true;
+    script.onerror = () => post('error', {message: 'Google Mapsを読み込めませんでした。通信状態を確認してください。'});
+    document.head.append(script);
+  `;
+  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#map{margin:0;width:100%;height:100%;overflow:hidden}</style></head><body><div id="map"></div><' + 'script>' + client + '</' + 'script></' + 'body></' + 'html>';
+}
+function loadGoogleMap() {
+  googleFrame?.remove();
+  googleReady = false;
+  googleFailed = false;
+  googleLastView = null;
+  clearTimeout(googleLoadTimer);
+  setGoogleNotice('Google Mapsを読み込んでいます…');
+  googleFrame = document.createElement('iframe');
+  googleFrame.title = 'Google Maps。ドラッグすると全画面が連動します';
+  googleFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+  googleFrame.srcdoc = googleClientDocument(googleKey);
+  $('googleHost').prepend(googleFrame);
+  googleLoadTimer = setTimeout(() => {
+    if (!googleReady) setGoogleNotice('読み込みに時間がかかっています。「設定」でAPIキーと通信状態を確認してください。');
+  }, 25000);
+}
+window.addEventListener('message', event => {
+  if (!googleFrame || event.source !== googleFrame.contentWindow || event.origin !== location.origin || event.data?.channel !== 'scheme-map') return;
+  const data = event.data;
+  if (data.type === 'initialized' || data.type === 'ready') {
+    if (googleFailed || googleReady) return;
+    googleReady = true;
+    clearTimeout(googleLoadTimer);
+    $('googleNotice').hidden = true;
+    googleStatus = 'Google Maps';
+    googleLastView = null;
+    schedule();
+  } else if (data.type === 'error') {
+    googleReady = false;
+    googleFailed = true;
+    clearTimeout(googleLoadTimer);
+    setGoogleNotice(data.message);
+  } else if (data.type === 'viewport' && masterProvider === 'google' && googleReady) {
+    const view = data.view;
+    if (![view?.lat, view?.lon, view?.zoom].every(Number.isFinite) || Math.abs(view.lat) > 85.05113) return;
+    center = project(view.lat, view.lon);
+    zoom = Math.max(MIN_Z, Math.min(MAX_Z, view.zoom));
+    googleLastView = {x: center.x, y: center.y, zoom};
+    schedule();
+  }
+});
+
+$('searchForm').addEventListener('submit', searchLocations);
+$('closeSearch').onclick = closeSearchResults;
+$('searchQuery').addEventListener('input', () => {
+  cancelSearch();
+  $('resultList').replaceChildren();
+  $('searchResults').hidden = true;
+  $('searchQuery').setAttribute('aria-expanded', 'false');
+});
+$('searchForm').addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeSearchResults(); $('searchQuery').focus(); }
+  if (event.key === 'ArrowDown' && !$('searchResults').hidden) {
+    event.preventDefault(); $('resultList').querySelector('button')?.focus();
+  }
+});
+$('resultList').addEventListener('keydown', event => {
+  const buttons = [...$('resultList').querySelectorAll('button')];
+  const index = buttons.indexOf(document.activeElement);
+  if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+    event.preventDefault(); event.stopPropagation();
+    buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length]?.focus();
+  }
+});
+$('googleKeyForm').onsubmit = event => {
+  event.preventDefault();
+  const key = $('googleKey').value.trim();
+  if (!/^[A-Za-z0-9_-]{20,200}$/.test(key)) { $('googleKeyStatus').textContent = 'Google Cloudで発行したAPIキーを入力してください。'; return; }
+  googleKey = key;
+  try { sessionStorage.setItem('schemeGoogleKey', key); } catch {}
+  $('googleSettings').close();
+  masterProvider = 'google';
+  loadGoogleMap();
+  switchMaster('google');
+};
+$('clearGoogleKey').onclick = () => {
+  googleKey = '';
+  try { sessionStorage.removeItem('schemeGoogleKey'); } catch {}
+  googleFrame?.remove(); googleFrame = null; googleReady = false;
+  clearTimeout(googleLoadTimer);
+  $('googleKey').value = '';
+  $('googleKeyStatus').textContent = 'このタブのAPIキーを削除しました。';
+  setGoogleNotice('APIキーを設定してください');
+};
+
+for(const [i,p] of PLACES.entries())$('place').add(opt(String(i),p.number+'　'+p.name));
+$('place').value='0';
+$('place').onchange=()=>{if($('place').value==='')return;place=PLACES[Number($('place').value)];stationHome();};$('home').onclick=resetSelectedLocation;
+$('minus').onclick=()=>zoomBy(-1);$('plus').onclick=()=>zoomBy(1);
+$('reload').onclick=()=>{for(const e of cache.values())e.image?.close?.();cache.clear();schedule();};
+$('saveSheet').onclick=()=>exportPNG(null);$('saveOne').onclick=()=>exportPNG(detailPanel);
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+$('detail').addEventListener('close',()=>{detailPanel=null;schedule();});
+for(const a of document.querySelectorAll('footer a')){a.target='_blank';a.rel='noopener';}
+addPan($('bigMap'));defaults.forEach(buildPanel);updateComparisonSelection();schedule();
+
+</script></body></html>
