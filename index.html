@@ -479,6 +479,18 @@ function makeSmallControl(text,title,handler){
  b.addEventListener('click',ev=>{ev.stopPropagation();handler();});return b;
 }
 function makeScratch(canvas){const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;return c;}
+
+// Always blit the entire scratch canvas at native pixel size.
+// A preview canvas may retain a scale transform from frame painting.
+function blitPreview(target,source){
+ const ctx=target.getContext('2d');
+ ctx.save();
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.clearRect(0,0,target.width,target.height);
+ ctx.drawImage(source,0,0,target.width,target.height);
+ ctx.restore();
+}
+
 function createCard(p){
  const el=document.createElement('div');el.className='item';el.setAttribute('role','group');el.setAttribute('aria-label',p.name+'の操作可能な地図');
  const c=document.createElement('canvas');c.width=512;c.height=438;
@@ -501,14 +513,14 @@ async function rerenderCard(card){
  // Don't let an older fetch paint on top of a newer drag or zoom.
  try{const result=await renderOne(view,temp,true,gen,key);
   if(ticket!==card.ticket||gen!==currentGeneration||!result)return;
-  card.canvas.getContext('2d').drawImage(temp,0,0);card.ready=true;
+  blitPreview(card.canvas,temp);card.ready=true;
  }catch(e){console.error(e);}
 }
 async function renderCard(card,generation,key){
  const ticket=++card.ticket,temp=makeScratch(card.canvas),view={...viewOf(card.p)};
  try{const result=await renderOne(view,temp,true,generation,key);
   if(generation!==currentGeneration)return;
-  if(ticket===card.ticket&&result){card.canvas.getContext('2d').drawImage(temp,0,0);card.ready=true;}
+  if(ticket===card.ticket&&result){blitPreview(card.canvas,temp);card.ready=true;}
   if(result){totalErrors+=result.errors;coverageGaps+=result.gaps;}
  }catch(e){console.error(e);if(generation!==currentGeneration)return;card.ready=false;totalErrors++;}
  finally{if(generation===currentGeneration){renderCount++;updateStatus();}}
@@ -536,7 +548,7 @@ function updateButtons(){document.querySelectorAll('button.layer').forEach(b=>{c
 async function chooseLayer(key){
  currentLayer=key;currentGeneration++;const gen=currentGeneration;
  renderCount=0;totalErrors=0;coverageGaps=0;
- cards.forEach(c=>{c.ticket++;c.ready=false;const ctx=c.canvas.getContext('2d');ctx.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);mapFrame(ctx,viewOf(c.p),key)});
+ cards.forEach(c=>{c.ticket++;c.ready=false;const ctx=c.canvas.getContext('2d');ctx.save();ctx.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);mapFrame(ctx,viewOf(c.p),key);ctx.restore()});
  updateButtons();updateStatus('読み込み中');
  if(!modal.hidden&&activePlace)renderFocusedDetail();
  await renderPreviews(gen,key);if(gen===currentGeneration)updateStatus('読み込み完了');
@@ -569,7 +581,7 @@ async function renderFocusedDetail(){
  const temp=makeScratch(detail);
  try{const result=await renderOne({...v},temp,false,gen,key);
   if(id!==modalLoadId||gen!==currentGeneration||!activePlace||!result)return;
-  detail.getContext('2d').drawImage(temp,0,0);
+  {const dctx=detail.getContext('2d');dctx.save();dctx.setTransform(1,0,0,1,0,0);dctx.drawImage(temp,0,0,detail.width,detail.height);dctx.restore();}
  }catch(e){console.error(e);if(id===modalLoadId)console.warn('詳細地図の読み込みに失敗しました');}
  finally{if(id===modalLoadId)document.getElementById('saveDetail').disabled=false;}
 }
